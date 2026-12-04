@@ -1,0 +1,2403 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital da Ordem Terceira Belém | Gestão de Centrais Telefônicas</title>
+    <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Telefonia HOT">
+    <meta name="theme-color" content="#00184d">
+
+    <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="vendor/fonts/fonts.css">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; transition: background-color 0.2s, color 0.2s; }
+
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.1); }
+        ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.5); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.8); }
+
+        .field {
+            width: 100%; padding: 0.5rem 0.75rem; font-size: 0.875rem; border-radius: 0.5rem;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px) scale(.99); } to { opacity: 1; transform: none; } }
+        .animate-fade-in { animation: fadeIn .18s ease-out; }
+
+        @page { margin: 12mm; size: auto; }
+        @media print {
+            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            body { background: white !important; color: #0f172a !important; font-size: 10.5pt; }
+            .no-print { display: none !important; }
+            .print-only { display: block !important; }
+            .print-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; page-break-inside: auto; }
+            .print-table tr { page-break-inside: avoid; page-break-after: auto; }
+            .print-table th, .print-table td { border: 1px solid #cbd5e1; padding: 5px 7px; text-align: left; font-size: 8.8pt; vertical-align: top; }
+            .print-table th { background-color: #003b95 !important; color: #ffffff !important; font-weight: 700; text-transform: uppercase; font-size: 8pt; letter-spacing: 0.03em; }
+            .print-table tbody tr:nth-child(even) { background-color: #f8fafc !important; }
+            .page-break { page-break-before: always; }
+        }
+
+        /* Acabamento corporativo */
+        body { -webkit-font-smoothing: antialiased; font-feature-settings: 'cv11', 'ss01'; }
+        main section > div > div.rounded-xl, main article { box-shadow: 0 1px 2px rgba(15,23,42,.06), 0 4px 14px rgba(15,23,42,.04); }
+        main article { transition: box-shadow .15s, transform .15s; }
+        main article:hover { box-shadow: 0 8px 24px rgba(15,23,42,.10); transform: translateY(-1px); }
+        #maintForm fieldset { border: 1px solid rgba(100,116,139,.22); border-radius: .75rem; padding: .5rem 1rem 1rem; }
+        #maintForm legend { padding: 0 .4rem; }
+        button:focus-visible { outline: 2px solid #3b82f6; outline-offset: 2px; }
+        @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+        /* Tela de login */
+        body.locked > *:not(#loginScreen):not(script) { display: none !important; }
+        #loginScreen { display: none; }
+        body.locked #loginScreen { display: flex; position: fixed; inset: 0; z-index: 100; overflow: auto; padding: 24px 16px; color: #fff; background: radial-gradient(ellipse at 20% 10%, #0a3a8f 0%, transparent 55%), linear-gradient(135deg, #020a24 0%, #00184d 50%, #002d72 100%); }
+
+        /* Fundo animado */
+        .lg-bg { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+        .lg-aurora { position: absolute; inset: -50%; opacity: .45; background: conic-gradient(from 0deg, transparent, #1d6bff 60deg, transparent 130deg, #7c3aed 200deg, transparent 260deg, #06b6d4 310deg, transparent); filter: blur(60px); animation: lgTurn 18s linear infinite; }
+        .lg-waves { position: absolute; left: 0; bottom: 0; width: 200%; height: 190px; animation: lgSlide 11s linear infinite; }
+        .lg-waves.two { height: 140px; opacity: .7; animation: lgSlide 7s linear infinite reverse; }
+        @keyframes lgGrid { to { background-position: 44px 44px; } }
+        @keyframes lgTurn { to { transform: rotate(360deg); } }
+        @keyframes lgSlide { to { transform: translateX(-50%); } }
+        .lg-orb { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .55; animation: lgFloat 7s ease-in-out infinite alternate; }
+        .lg-orb.a { width: 420px; height: 420px; background: #1d6bff; top: -120px; left: -100px; }
+        .lg-orb.b { width: 360px; height: 360px; background: #4f46e5; bottom: -120px; right: -80px; animation-delay: -2.5s; }
+        .lg-orb.c { width: 260px; height: 260px; background: #06b6d4; bottom: 10%; left: 35%; opacity: .28; animation-delay: -4.5s; }
+        .lg-grid { position: absolute; inset: 0; animation: lgGrid 4s linear infinite; background-image: linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px); background-size: 44px 44px; -webkit-mask-image: radial-gradient(ellipse at center, #000 25%, transparent 75%); mask-image: radial-gradient(ellipse at center, #000 25%, transparent 75%); }
+        #lgCanvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+        .lg-wrap { position: relative; margin: auto; width: 100%; max-width: 940px; display: grid; grid-template-columns: 1.1fr 1fr; border-radius: 24px; overflow: hidden; border: 1px solid rgba(255,255,255,.14); box-shadow: 0 40px 100px rgba(0,0,0,.5); animation: lgIn .7s cubic-bezier(.2,.8,.2,1) both; }
+
+        /* Painel institucional */
+        .lg-brand { position: relative; padding: 40px; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; background: linear-gradient(160deg, rgba(255,255,255,.11), rgba(255,255,255,.03)); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+        .lg-logo { width: 68px; height: 68px; padding: 9px; border-radius: 18px; background: linear-gradient(180deg, #0a5cc9, #00287a); border: 1px solid rgba(147,197,253,.35); box-shadow: 0 12px 30px rgba(0,0,0,.35), 0 0 30px rgba(59,130,246,.35); }
+        .lg-logo svg { width: 100%; height: 100%; }
+        .lg-brand h1 { font-size: 28px; line-height: 1.2; font-weight: 800; letter-spacing: -.02em; margin-top: 22px; }
+        .lg-brand h1 span { display: block; font-weight: 300; color: #93c5fd; }
+        .lg-sub { margin-top: 10px; font-size: 14px; color: #cbd5e1; max-width: 34ch; }
+        .lg-signal { position: relative; width: 96px; height: 96px; display: grid; place-items: center; align-self: center; }
+        .lg-signal i { position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid rgba(147,197,253,.7); animation: lgRing 3s ease-out infinite; opacity: 0; }
+        .lg-signal i:nth-child(2) { animation-delay: 1s; }
+        .lg-signal i:nth-child(3) { animation-delay: 2s; }
+        .lg-signal b { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, #3b82f6, #4f46e5); box-shadow: 0 0 28px rgba(59,130,246,.7); }
+        .lg-signal b svg { width: 22px; height: 22px; animation: lgShakePhone 3s ease-in-out infinite; }
+        .lg-tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; }
+        .lg-tags li { font-size: 12px; padding: 6px 12px; border-radius: 99px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); color: #dbeafe; }
+
+        /* Formulário */
+        #loginForm { background: #fff; color: #0f172a; padding: 44px 40px; display: flex; flex-direction: column; justify-content: center; gap: 14px; min-width: 0; }
+        #loginForm > * { animation: lgUp .5s ease-out both; }
+        #loginForm > :nth-child(2) { animation-delay: .08s; } #loginForm > :nth-child(3) { animation-delay: .14s; }
+        #loginForm > :nth-child(4) { animation-delay: .2s; } #loginForm > :nth-child(5) { animation-delay: .26s; }
+        #loginForm > :nth-child(n+6) { animation-delay: .32s; }
+        #loginForm h2 { font-size: 24px; font-weight: 800; letter-spacing: -.02em; }
+        #loginHint { font-size: 13px; color: #64748b; margin-top: -8px; margin-bottom: 8px; }
+        .lg-field { position: relative; }
+        #loginForm .lg-field input { width: 100%; box-sizing: border-box; height: 54px; padding: 20px 44px 6px 44px; border: 1.5px solid #e2e8f0; border-radius: 12px; font-size: 14px; background: #f8fafc; color: #0f172a; outline: none; transition: border-color .2s, box-shadow .2s, background .2s; }
+        #loginForm .lg-field input:hover { border-color: #cbd5e1; }
+        #loginForm .lg-field input:focus { border-color: #2563eb; background: #fff; box-shadow: 0 0 0 4px rgba(37,99,235,.14); }
+        .lg-field label { position: absolute; left: 44px; top: 17px; font-size: 14px; color: #64748b; pointer-events: none; transition: all .18s ease; }
+        .lg-field input:focus + label, .lg-field input:not(:placeholder-shown) + label, .lg-field input:-webkit-autofill + label { top: 8px; font-size: 10.5px; font-weight: 600; color: #2563eb; }
+        .lg-icon { position: absolute; left: 15px; top: 18px; width: 18px; height: 18px; color: #94a3b8; transition: color .2s; pointer-events: none; }
+        .lg-field:focus-within .lg-icon { color: #2563eb; }
+        .lg-eye { position: absolute; right: 8px; top: 11px; width: 32px; height: 32px; display: grid; place-items: center; border: 0; border-radius: 8px; background: transparent; color: #64748b; cursor: pointer; }
+        .lg-eye:hover { background: #eef2ff; color: #2563eb; }
+        .lg-eye svg { width: 18px; height: 18px; }
+        .lg-eye.on::after { content: ''; position: absolute; width: 21px; height: 2px; background: currentColor; transform: rotate(-45deg); }
+        #loginCaps { font-size: 12px; color: #b45309; margin-top: -6px; }
+        #loginCaps[hidden] { display: none; }
+        #loginError { font-size: 12.5px; color: #e11d48; min-height: 18px; margin: -4px 0; }
+        #loginBtn { position: relative; overflow: hidden; height: 50px; display: flex; align-items: center; justify-content: center; gap: 10px; border: 0; border-radius: 12px; background: linear-gradient(90deg, #00338f, #2563eb, #4f46e5, #00338f); background-size: 300% 100%; color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 10px 24px rgba(37,99,235,.35); transition: transform .15s, box-shadow .2s; animation: lgUp .5s .32s ease-out both, lgFlow 8s linear infinite !important; }
+        #loginBtn::after { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.35), transparent); transform: skewX(-20deg); transition: left .6s ease; }
+        #loginBtn:hover { transform: translateY(-2px); box-shadow: 0 16px 32px rgba(37,99,235,.45); }
+        #loginBtn:hover::after { left: 130%; }
+        #loginBtn:active { transform: translateY(0) scale(.99); }
+        #loginBtn:disabled { cursor: wait; transform: none; }
+        .lg-spin { display: none; width: 17px; height: 17px; border-radius: 50%; border: 2.5px solid rgba(255,255,255,.35); border-top-color: #fff; animation: lgSpin .7s linear infinite; }
+        #loginBtn.busy .lg-spin { display: block; }
+        #loginBtn.ok { background: #059669; animation: none !important; }
+        .lg-foot { font-size: 11.5px; color: #64748b; text-align: center; margin-top: 6px; }
+        .lg-wrap.shake { animation: lgShake .45s ease; }
+        .lg-wrap.leave { animation: lgOut .45s ease forwards; }
+
+        @keyframes lgIn { from { opacity: 0; transform: translateY(24px) scale(.97); } to { opacity: 1; transform: none; } }
+        @keyframes lgOut { to { opacity: 0; transform: scale(1.05); filter: blur(6px); } }
+        @keyframes lgUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+        @keyframes lgFloat { to { transform: translate(60px, 50px) scale(1.15); } }
+        @keyframes lgRing { 0% { transform: scale(.5); opacity: .9; } 100% { transform: scale(1.35); opacity: 0; } }
+        @keyframes lgShakePhone { 0%, 70%, 100% { transform: none; } 74%, 82% { transform: rotate(-16deg); } 78%, 86% { transform: rotate(16deg); } }
+        @keyframes lgFlow { to { background-position: 300% 0; } }
+        @keyframes lgSpin { to { transform: rotate(360deg); } }
+        @keyframes lgShake { 20%, 60% { transform: translateX(-10px); } 40%, 80% { transform: translateX(10px); } }
+
+        @media (max-width: 760px) {
+            .lg-wrap { grid-template-columns: 1fr; max-width: 420px; }
+            .lg-brand { padding: 24px; text-align: center; align-items: center; gap: 0; }
+            .lg-brand h1 { font-size: 20px; margin-top: 14px; }
+            .lg-sub, .lg-signal, .lg-tags { display: none; }
+            #loginForm { padding: 28px 24px; }
+        }
+        @media (prefers-reduced-motion: reduce) { #loginBtn { animation: none !important; } #lgCanvas { display: none; } .lg-aurora, .lg-waves, .lg-grid { animation: none !important; } }
+        @media print { body.locked #loginScreen { display: none; } }
+        #installBtn { height: 44px; border: 1.5px solid #bfdbfe; border-radius: 12px; background: #eff6ff; color: #1d4ed8; font-size: 13px; font-weight: 600; cursor: pointer; }
+        #installBtn[hidden], #iosHint[hidden] { display: none; }
+        #iosHint { font-size: 12px; color: #1d4ed8; text-align: center; }
+    </style>
+    <link rel="stylesheet" href="vendor/tailwind.css">
+</head>
+<body class="locked bg-slate-100 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col">
+
+    <div id="loginScreen">
+        <div class="lg-bg" aria-hidden="true">
+            <div class="lg-aurora"></div>
+            <div class="lg-orb a"></div><div class="lg-orb b"></div><div class="lg-orb c"></div>
+            <div class="lg-grid"></div>
+            <svg class="lg-waves one" viewBox="0 0 2160 200" preserveAspectRatio="none"><path d="M0 90 C 180 20, 360 20, 540 90 S 900 160, 1080 90 S 1440 20, 1620 90 S 1980 160, 2160 90 V 200 H 0 Z" fill="rgba(37,99,235,.28)"/></svg>
+            <svg class="lg-waves two" viewBox="0 0 2160 200" preserveAspectRatio="none"><path d="M0 90 C 180 20, 360 20, 540 90 S 900 160, 1080 90 S 1440 20, 1620 90 S 1980 160, 2160 90 V 200 H 0 Z" fill="rgba(6,182,212,.22)"/></svg>
+            <canvas id="lgCanvas"></canvas>
+        </div>
+        <div class="lg-wrap" id="loginCard">
+            <div class="lg-brand">
+                <div>
+                    <div class="lg-logo" style="display:inline-block">
+                        <svg viewBox="0 0 100 100" aria-hidden="true" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="lgBlueFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0052b4"/><stop offset="100%" stop-color="#002d72"/></linearGradient>
+                                <linearGradient id="lgSideLight" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#cbd5e1"/></linearGradient>
+                                <linearGradient id="lgSideDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e2e8f0"/><stop offset="100%" stop-color="#94a3b8"/></linearGradient>
+                            </defs>
+                            <g>
+                                <polygon points="34,12 44,12 44,34 14,34 14,24 34,24" fill="url(#lgBlueFace)"/>
+                                <polygon points="44,12 51,23 51,45 44,34" fill="url(#lgSideLight)"/>
+                                <polygon points="14,34 44,34 51,45 21,45" fill="url(#lgSideDark)"/>
+                            </g>
+                            <g>
+                                <polygon points="55,12 65,12 65,24 85,24 85,34 55,34" fill="url(#lgBlueFace)"/>
+                                <polygon points="65,12 72,23 72,24 65,24" fill="url(#lgSideLight)"/>
+                                <polygon points="85,24 92,35 92,45 85,34" fill="url(#lgSideLight)"/>
+                                <polygon points="55,34 85,34 92,45 62,45" fill="url(#lgSideDark)"/>
+                            </g>
+                            <g>
+                                <polygon points="14,53 44,53 44,83 34,83 34,63 14,63" fill="url(#lgBlueFace)"/>
+                                <polygon points="44,53 51,64 51,94 44,83" fill="url(#lgSideLight)"/>
+                                <polygon points="14,63 34,63 41,74 21,74" fill="url(#lgSideDark)"/>
+                            </g>
+                            <g>
+                                <polygon points="55,53 85,53 85,63 65,63 65,83 55,83" fill="url(#lgBlueFace)"/>
+                                <polygon points="85,53 92,64 92,74 85,63" fill="url(#lgSideLight)"/>
+                                <polygon points="65,63 85,63 92,74 72,74" fill="url(#lgSideDark)"/>
+                                <polygon points="65,63 72,74 72,94 65,83" fill="url(#lgSideLight)"/>
+                            </g>
+                        </svg>
+                    </div>
+                    <h1>Hospital da Ordem Terceira <span>Belém</span></h1>
+                    <p class="lg-sub">Gestão de centrais telefônicas, ramais PABX e manutenção.</p>
+                </div>
+                <div class="lg-signal" aria-hidden="true"><i></i><i></i><i></i><b><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></b></div>
+                <ul class="lg-tags"><li>Ramais</li><li>PABX</li><li>Manutenção</li></ul>
+            </div>
+            <form id="loginForm" onsubmit="submitLogin(event)">
+                <h2 id="loginTitle">Acesso restrito</h2>
+                <p id="loginHint"></p>
+                <div class="lg-field">
+                    <input type="text" id="loginUser" placeholder=" " autocomplete="username" required>
+                    <label for="loginUser">Usuário</label>
+                    <svg class="lg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+                </div>
+                <div class="lg-field">
+                    <input type="password" id="loginPass" placeholder=" " autocomplete="current-password" required>
+                    <label for="loginPass">Senha</label>
+                    <svg class="lg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                    <button type="button" class="lg-eye" onclick="togglePass(this, 'loginPass')" aria-label="Mostrar senha" aria-pressed="false"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                </div>
+                <div class="lg-field" id="loginPass2Wrap">
+                    <input type="password" id="loginPass2" placeholder=" " autocomplete="new-password">
+                    <label for="loginPass2">Repita a senha</label>
+                    <svg class="lg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                    <button type="button" class="lg-eye" onclick="togglePass(this, 'loginPass2')" aria-label="Mostrar senha" aria-pressed="false"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                </div>
+                <p id="loginCaps" hidden>⚠ Caps Lock está ativado</p>
+                <p id="loginError" role="alert"></p>
+                <button type="submit" id="loginBtn"><span class="lg-spin" aria-hidden="true"></span><span id="loginBtnText">Entrar</span></button>
+                <button type="button" id="installBtn" hidden>Instalar aplicativo</button>
+                <p id="iosHint" hidden>No iPhone: toque em Compartilhar e depois em “Adicionar à Tela de Início”.</p>
+                <p class="lg-foot">Setor de Tecnologia da Informação</p>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- ==================== CABEÇALHO ==================== -->
+    <header class="no-print bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-30 shadow-sm">
+        <div class="h-1 bg-gradient-to-r from-[#00287a] via-[#004aad] to-indigo-500"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+
+                <div class="flex items-center gap-3.5">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-b from-[#004aad] to-[#00287a] flex items-center justify-center shadow-lg shadow-blue-900/30 border border-blue-400/20 shrink-0 p-1.5" title="Hospital da Ordem Terceira Belém">
+                        <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="hotBlueFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0052b4"/><stop offset="100%" stop-color="#002d72"/></linearGradient>
+                                <linearGradient id="hotSideLight" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#cbd5e1"/></linearGradient>
+                                <linearGradient id="hotSideDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e2e8f0"/><stop offset="100%" stop-color="#94a3b8"/></linearGradient>
+                            </defs>
+                            <g>
+                                <polygon points="34,12 44,12 44,34 14,34 14,24 34,24" fill="url(#hotBlueFace)"/>
+                                <polygon points="44,12 51,23 51,45 44,34" fill="url(#hotSideLight)"/>
+                                <polygon points="14,34 44,34 51,45 21,45" fill="url(#hotSideDark)"/>
+                            </g>
+                            <g>
+                                <polygon points="55,12 65,12 65,24 85,24 85,34 55,34" fill="url(#hotBlueFace)"/>
+                                <polygon points="65,12 72,23 72,24 65,24" fill="url(#hotSideLight)"/>
+                                <polygon points="85,24 92,35 92,45 85,34" fill="url(#hotSideLight)"/>
+                                <polygon points="55,34 85,34 92,45 62,45" fill="url(#hotSideDark)"/>
+                            </g>
+                            <g>
+                                <polygon points="14,53 44,53 44,83 34,83 34,63 14,63" fill="url(#hotBlueFace)"/>
+                                <polygon points="44,53 51,64 51,94 44,83" fill="url(#hotSideLight)"/>
+                                <polygon points="14,63 34,63 41,74 21,74" fill="url(#hotSideDark)"/>
+                            </g>
+                            <g>
+                                <polygon points="55,53 85,53 85,63 65,63 65,83 55,83" fill="url(#hotBlueFace)"/>
+                                <polygon points="85,53 92,64 92,74 85,63" fill="url(#hotSideLight)"/>
+                                <polygon points="65,63 85,63 92,74 72,74" fill="url(#hotSideDark)"/>
+                                <polygon points="65,63 72,74 72,94 65,83" fill="url(#hotSideLight)"/>
+                            </g>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight">Hospital da Ordem Terceira <span class="font-normal text-blue-600 dark:text-blue-400">Belém</span></h1>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Infraestrutura de Telefonia • Gestão de Ramais PABX e Manutenção</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="exportCSV()" title="Exportar para Excel (CSV)" class="px-3 py-2 text-xs font-medium rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-900/60 border border-emerald-200 dark:border-emerald-800/60 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-file-excel"></i><span id="csvBtnLabel">Excel / CSV</span>
+                    </button>
+                    <button onclick="exportJSON()" title="Backup completo (ramais + manutenções)" class="px-3 py-2 text-xs font-medium rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-download"></i><span>Backup</span>
+                    </button>
+                    <label title="Restaurar Backup (JSON)" class="cursor-pointer px-3 py-2 text-xs font-medium rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-upload"></i><span>Restaurar</span>
+                        <input type="file" id="importJsonInput" accept=".json" class="hidden" onchange="importJSON(event)">
+                    </label>
+                    <button onclick="prepareAndPrint()" title="Imprimir ou salvar em PDF" class="px-3 py-2 text-xs font-medium rounded-lg bg-blue-600 text-white hover:bg-blue-700 shadow-sm transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-print"></i><span id="printBtnLabel">Imprimir / PDF</span>
+                    </button>
+                    <button onclick="location.reload()" title="Sair e bloquear o sistema" class="px-3 py-2 text-xs font-medium rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-right-from-bracket"></i><span>Sair</span>
+                    </button>
+                    <button onclick="toggleTheme()" title="Alternar tema claro/escuro" class="p-2 text-sm rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition">
+                        <i id="themeIcon" class="fa-solid fa-sun"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== CONTEÚDO PRINCIPAL ==================== -->
+    <main class="no-print flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <!-- INDICADORES -->
+        <section aria-label="Resumo das Centrais">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white dark:bg-slate-900 rounded-xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">Capacidade Total</p>
+                        <div class="flex items-baseline gap-2 mt-1">
+                            <span id="statTotal" class="text-2xl font-bold font-mono text-slate-900 dark:text-white">64</span>
+                            <span class="text-xs text-slate-500">portas (2 × 32)</span>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-1">Central 01: 32 | Central 02: 32</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300">
+                        <i class="fa-solid fa-network-wired text-xl"></i>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 rounded-xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-medium text-blue-600 dark:text-blue-400 uppercase tracking-wider">Ramais Ativos</p>
+                        <div class="flex items-baseline gap-2 mt-1">
+                            <span id="statOccupied" class="text-2xl font-bold font-mono text-slate-900 dark:text-white">0</span>
+                            <span id="statOccupiedPct" class="text-xs font-medium text-blue-600 dark:text-blue-400">(0%)</span>
+                        </div>
+                        <p id="statSubOccupied" class="text-xs text-slate-500 dark:text-slate-400 mt-1">Central 01: 0 | Central 02: 0</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-950/60 flex items-center justify-center text-blue-600 dark:text-blue-400">
+                        <i class="fa-solid fa-phone-volume text-xl"></i>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 rounded-xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-medium text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">Portas Livres</p>
+                        <div class="flex items-baseline gap-2 mt-1">
+                            <span id="statFree" class="text-2xl font-bold font-mono text-slate-900 dark:text-white">64</span>
+                            <span id="statFreePct" class="text-xs font-medium text-emerald-600 dark:text-emerald-400">(100%)</span>
+                        </div>
+                        <p id="statSubFree" class="text-xs text-slate-500 dark:text-slate-400 mt-1">Central 01: 32 | Central 02: 32</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
+                        <i class="fa-solid fa-circle-check text-xl"></i>
+                    </div>
+                </div>
+
+                <button onclick="setTab('MAINT')" class="text-left bg-white dark:bg-slate-900 rounded-xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between hover:border-amber-400 dark:hover:border-amber-700 transition">
+                    <div>
+                        <p class="text-xs font-medium text-amber-600 dark:text-amber-400 uppercase tracking-wider">Manutenção</p>
+                        <div class="flex items-baseline gap-2 mt-1">
+                            <span id="statMaint" class="text-2xl font-bold font-mono text-slate-900 dark:text-white">0</span>
+                            <span class="text-xs text-slate-500">portas bloqueadas</span>
+                        </div>
+                        <p id="statOpenOS" class="text-xs text-slate-500 dark:text-slate-400 mt-1">0 OS em aberto</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-950/60 flex items-center justify-center text-amber-600 dark:text-amber-400">
+                        <i class="fa-solid fa-screwdriver-wrench text-xl"></i>
+                    </div>
+                </button>
+            </div>
+        </section>
+
+        <!-- NAVEGAÇÃO + BUSCA -->
+        <section class="bg-white dark:bg-slate-900 rounded-xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+
+                <div class="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 self-start overflow-x-auto max-w-full">
+                    <button onclick="setTab('C1')" id="tab-C1" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 whitespace-nowrap">
+                        <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>Central 01
+                    </button>
+                    <button onclick="setTab('C2')" id="tab-C2" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 whitespace-nowrap">
+                        <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>Central 02
+                    </button>
+                    <button onclick="setTab('ALL')" id="tab-ALL" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 whitespace-nowrap">
+                        <i class="fa-solid fa-table-list text-xs"></i>Visão Geral
+                    </button>
+                    <button onclick="setTab('MAINT')" id="tab-MAINT" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 whitespace-nowrap">
+                        <i class="fa-solid fa-screwdriver-wrench text-xs"></i>Manutenção
+                        <span id="tabMaintCount" class="hidden min-w-[20px] px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-500 text-white text-center">0</span>
+                    </button>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 flex-1 lg:max-w-xl">
+                    <div class="relative flex-1">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                        <input type="text" id="searchInput" oninput="renderCurrentView()" placeholder="Buscar ramal, bloco, setor, usuário ou porta..." class="w-full pl-10 pr-8 py-2 text-sm rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                    <select id="statusFilter" onchange="renderCurrentView()" class="px-3 py-2 text-sm rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="ALL">Todas as portas</option>
+                        <option value="occupied">Somente ocupadas</option>
+                        <option value="free">Somente livres</option>
+                        <option value="maintenance">Em manutenção</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="legendBar" class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800/80 text-xs text-slate-500 dark:text-slate-400">
+                <div class="flex flex-wrap items-center gap-4">
+                    <span class="font-medium text-slate-700 dark:text-slate-300">Legenda:</span>
+                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-emerald-500/20 border border-emerald-500 inline-block"></span> Livre</span>
+                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-blue-500/20 border border-blue-500 inline-block"></span> Ocupada</span>
+                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-amber-500/20 border border-amber-500 inline-block"></span> Manutenção</span>
+                    <span class="flex items-center gap-1.5"><i class="fa-solid fa-screwdriver-wrench text-rose-500"></i> OS em aberto</span>
+                    <span class="hidden sm:inline text-slate-400">| Clique em uma porta para editar ou registrar manutenção</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button onclick="confirmResetAll()" class="text-rose-600 dark:text-rose-400 hover:underline font-medium">
+                        <i class="fa-solid fa-trash-can mr-1"></i>Zerar Tudo
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="portsContainer" class="min-h-[400px]"></section>
+    </main>
+
+    <!-- ==================== ÁREA DE IMPRESSÃO ==================== -->
+    <div id="printArea" class="hidden print-only p-2">
+        <div style="background: linear-gradient(90deg, #00287a 0%, #004aad 100%); color: #ffffff; border-radius: 10px; padding: 12px 16px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center;">
+            <div style="display:flex; align-items:center; gap:12px;">
+                <div style="width: 46px; height: 46px; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.3); border-radius: 8px; padding: 5px;">
+                    <svg viewBox="0 0 100 100" style="width: 100%; height: 100%;" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <polygon points="34,12 44,12 44,34 14,34 14,24 34,24" fill="#ffffff"/>
+                        <polygon points="44,12 51,23 51,45 44,34" fill="#93c5fd"/>
+                        <polygon points="14,34 44,34 51,45 21,45" fill="#cbd5e1"/>
+                        <polygon points="55,12 65,12 65,24 85,24 85,34 55,34" fill="#ffffff"/>
+                        <polygon points="85,24 92,35 92,45 85,34" fill="#93c5fd"/>
+                        <polygon points="55,34 85,34 92,45 62,45" fill="#cbd5e1"/>
+                        <polygon points="14,53 44,53 44,83 34,83 34,63 14,63" fill="#ffffff"/>
+                        <polygon points="44,53 51,64 51,94 44,83" fill="#93c5fd"/>
+                        <polygon points="14,63 34,63 41,74 21,74" fill="#cbd5e1"/>
+                        <polygon points="55,53 85,53 85,63 65,63 65,83 55,83" fill="#ffffff"/>
+                        <polygon points="65,63 85,63 92,74 72,74" fill="#cbd5e1"/>
+                        <polygon points="65,63 72,74 72,94 65,83" fill="#93c5fd"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 style="font-size: 13pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.02em; line-height: 1.2; color: #ffffff;">Hospital da Ordem Terceira Belém</h1>
+                    <p id="printSubtitle" style="font-size: 9pt; color: #dbeafe; margin-top: 2px;">Mapeamento Oficial de Ramais PABX</p>
+                </div>
+            </div>
+            <div style="text-align: right; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.25); padding: 6px 12px; border-radius: 8px;">
+                <p id="printSummaryText" style="font-size: 9.5pt; font-weight: 700; color: #ffffff;"></p>
+                <p id="printDateText" style="font-size: 8pt; color: #dbeafe; margin-top: 2px;"></p>
+            </div>
+        </div>
+        <div id="printTablesContainer"></div>
+    </div>
+
+    <!-- ==================== RODAPÉ ==================== -->
+    <footer class="no-print bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-4 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 dark:text-slate-400 gap-2">
+            <p>Hospital da Ordem Terceira Belém • Setor de Tecnologia da Informação • Dados salvos neste navegador — faça backup periodicamente.</p>
+            <p class="font-mono">Central 01 [01-32] • Central 02 [01-32]</p>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL: PORTA ==================== -->
+    <div id="portModal" class="no-print fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="m-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden animate-fade-in">
+
+            <div class="px-6 py-4 bg-slate-50 dark:bg-slate-850 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div id="modalBadge" class="px-3 py-1 rounded-lg font-mono font-bold text-sm bg-blue-600 text-white">C01 • P01</div>
+                    <div>
+                        <h3 id="modalTitle" class="text-base font-bold text-slate-900 dark:text-white">Configurar Porta 01</h3>
+                        <p id="modalSubtitle" class="text-xs text-slate-500 dark:text-slate-400">Central Telefônica 01</p>
+                    </div>
+                </div>
+                <button onclick="closeModal()" class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-600 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-800 transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <form id="portForm" onsubmit="savePortData(event)" class="p-6 space-y-4">
+                <input type="hidden" id="editCentral">
+                <input type="hidden" id="editPortNum">
+
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Status da Porta</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="portStatus" value="free" class="peer sr-only" onchange="handleStatusChange()">
+                            <div class="p-2.5 text-center rounded-xl border border-slate-200 dark:border-slate-700 peer-checked:border-emerald-500 peer-checked:bg-emerald-500/10 peer-checked:text-emerald-600 dark:peer-checked:text-emerald-400 text-xs font-semibold transition">
+                                <i class="fa-solid fa-circle-check block mb-1 text-sm"></i>Livre
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="portStatus" value="occupied" class="peer sr-only" checked onchange="handleStatusChange()">
+                            <div class="p-2.5 text-center rounded-xl border border-slate-200 dark:border-slate-700 peer-checked:border-blue-500 peer-checked:bg-blue-500/10 peer-checked:text-blue-600 dark:peer-checked:text-blue-400 text-xs font-semibold transition">
+                                <i class="fa-solid fa-phone block mb-1 text-sm"></i>Ocupada
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="portStatus" value="maintenance" class="peer sr-only" onchange="handleStatusChange()">
+                            <div class="p-2.5 text-center rounded-xl border border-slate-200 dark:border-slate-700 peer-checked:border-amber-500 peer-checked:bg-amber-500/10 peer-checked:text-amber-600 dark:peer-checked:text-amber-400 text-xs font-semibold transition">
+                                <i class="fa-solid fa-wrench block mb-1 text-sm"></i>Manutenção
+                            </div>
+                        </label>
+                    </div>
+                    <p id="maintHint" class="hidden mt-2 text-[11px] text-amber-600 dark:text-amber-400">
+                        <i class="fa-solid fa-circle-info mr-1"></i>Dica: use <b>Registrar Manutenção</b> abaixo para documentar o defeito e o serviço executado.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="inputExtension" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Número do Ramal <span id="reqRamal" class="text-rose-500">*</span></label>
+                        <div class="relative">
+                            <i class="fa-solid fa-hashtag absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                            <input type="text" id="inputExtension" placeholder="Ex: 2001" class="w-full pl-8 pr-3 py-2 text-sm font-mono rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="inputDeviceType" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Tipo / Modelo de Aparelho</label>
+                        <select id="inputDeviceType" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="Analógico">Analógico Padrão</option>
+                            <option value="Digital / KS">Terminal Digital / KS</option>
+                            <option value="Telefone IP">Telefone IP</option>
+                            <option value="Sem Fio (DECT)">Sem Fio (DECT)</option>
+                            <option value="Interface / ATA">Interface / ATA / Porteiro</option>
+                            <option value="Fax / Linha">Fax / Linha Auxiliar</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="inputSector" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Setor / Departamento</label>
+                        <input type="text" id="inputSector" list="sectorSuggestions" placeholder="Ex: Recepção, TI, Enfermagem..." class="w-full px-3 py-2 text-sm rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <datalist id="sectorSuggestions">
+                            <option value="Recepção"><option value="Tecnologia da Informação (TI)"><option value="Administração"><option value="Diretoria"><option value="Recursos Humanos (RH)"><option value="Financeiro"><option value="Enfermagem"><option value="Ambulatório"><option value="Portaria / Segurança"><option value="Almoxarifado">
+                        </datalist>
+                    </div>
+                    <div>
+                        <label for="inputUser" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Usuário / Responsável</label>
+                        <input type="text" id="inputUser" placeholder="Nome do colaborador ou posto" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex flex-wrap items-center justify-between gap-1 mb-1.5">
+                        <label for="inputBli" class="block text-xs font-medium text-slate-700 dark:text-slate-300">Bloco Telefônico <span class="text-slate-400 font-normal">(Bloco 01–13 • 10 pares)</span></label>
+                        <div class="flex items-center gap-1.5">
+                            <select id="quickBliSelect" onchange="updateBliFromSelects()" class="px-2 py-0.5 text-[11px] font-mono font-semibold rounded bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300 border border-purple-200 dark:border-purple-800 focus:outline-none"><option value="">Bloco...</option></select>
+                            <select id="quickParSelect" onchange="updateBliFromSelects()" class="px-2 py-0.5 text-[11px] font-mono font-semibold rounded bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300 border border-purple-200 dark:border-purple-800 focus:outline-none"><option value="">Par...</option></select>
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <i class="fa-solid fa-diagram-project absolute left-3 top-1/2 -translate-y-1/2 text-purple-500 text-xs"></i>
+                        <input type="text" id="inputBli" list="bliSuggestions" placeholder="Ex: Bloco 01 - Par 01" class="w-full pl-8 pr-3 py-2 text-sm font-mono rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500">
+                        <datalist id="bliSuggestions"></datalist>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="inputNotes" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Observações Técnicas <span class="text-slate-400 font-normal">(Patch Panel, Sala, Ponto de Rede)</span></label>
+                    <textarea id="inputNotes" rows="2" placeholder="Ex: Patch Panel 02 - Porta 14 | Sala 104" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                </div>
+
+                <div id="duplicateWarning" class="hidden p-3 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-600 dark:text-amber-400 text-xs flex items-center gap-2">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <span id="duplicateWarningText">Atenção: Este número de ramal já está cadastrado em outra porta.</span>
+                </div>
+
+                <!-- Histórico de manutenção da porta -->
+                <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/40">
+                    <div class="flex items-center justify-between px-3 py-2 border-b border-slate-200 dark:border-slate-800">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400"><i class="fa-solid fa-clock-rotate-left mr-1"></i>Histórico de Manutenção</span>
+                        <button type="button" onclick="maintFromPortModal()" class="px-2.5 py-1 text-[11px] font-semibold rounded-md bg-amber-500 text-white hover:bg-amber-600 transition">
+                            <i class="fa-solid fa-plus mr-1"></i>Registrar Manutenção
+                        </button>
+                    </div>
+                    <div id="portHistory" class="p-3 space-y-2 max-h-48 overflow-y-auto text-xs"></div>
+                </div>
+
+                <p id="portUpdatedAt" class="text-[11px] text-slate-400"></p>
+
+                <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                    <button type="button" onclick="clearCurrentPort()" class="px-3.5 py-2 text-xs font-semibold rounded-lg text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 border border-transparent hover:border-rose-200 dark:hover:border-rose-800 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-eraser"></i><span>Liberar / Limpar Porta</span>
+                    </button>
+                    <div class="flex items-center gap-2 ml-auto">
+                        <button type="button" onclick="closeModal()" class="px-4 py-2 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition">Cancelar</button>
+                        <button type="submit" class="px-5 py-2 text-xs font-semibold rounded-lg bg-blue-600 text-white hover:bg-blue-700 shadow-md shadow-blue-600/20 transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-floppy-disk"></i><span>Salvar Configuração</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: ORDEM DE SERVIÇO / MANUTENÇÃO ==================== -->
+    <div id="maintModal" class="no-print fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="m-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden animate-fade-in">
+            <div class="px-6 py-4 bg-gradient-to-r from-amber-50 to-white dark:from-amber-950/30 dark:to-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shadow-md shadow-amber-500/30">
+                        <i class="fa-solid fa-screwdriver-wrench"></i>
+                    </div>
+                    <div>
+                        <h3 id="maintModalTitle" class="text-base font-bold text-slate-900 dark:text-white">Registrar Manutenção</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Ordem de Serviço <span id="maintOsLabel" class="font-mono font-bold text-amber-600 dark:text-amber-400">OS-0000-0000</span></p>
+                    </div>
+                </div>
+                <button onclick="closeMaintModal()" class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-600 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-800 transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <form id="maintForm" onsubmit="saveMaint(event)" class="p-6 space-y-5">
+                <input type="hidden" id="maintId">
+
+                <!-- Local -->
+                <fieldset class="space-y-3">
+                    <legend class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2"><i class="fa-solid fa-location-dot mr-1"></i>Local do Serviço</legend>
+                    <div>
+                        <label for="maintExt" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Ramal <span class="text-slate-400 font-normal">(preenche central, porta e bloco)</span></label>
+                        <input type="text" id="maintExt" list="extSuggestions" autocomplete="off" inputmode="numeric" oninput="onMaintExtInput()" placeholder="Digite ou escolha o ramal" class="field font-mono bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <datalist id="extSuggestions"></datalist>
+                        <p id="maintExtMsg" class="hidden mt-1 text-[11px] text-amber-600 dark:text-amber-400"></p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="maintCentral" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Central</label>
+                            <select id="maintCentral" onchange="onMaintCentralChange(); syncMaintExt()" class="field bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="C1">Central 01</option>
+                                <option value="C2">Central 02</option>
+                                <option value="GERAL">Geral / Infraestrutura (sem porta)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="maintPort" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Porta</label>
+                            <select id="maintPort" onchange="onMaintPortChange(); syncMaintExt()" class="field font-mono bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"></select>
+                        </div>
+                    </div>
+                    <div id="maintPortInfo" class="hidden text-xs px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300"></div>
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-1 mb-1.5">
+                            <label for="maintBli" class="block text-xs font-medium text-slate-700 dark:text-slate-300">Bloco Telefônico / Par <span class="text-slate-400 font-normal">(Bloco 01–13 • 10 pares)</span></label>
+                            <div class="flex items-center gap-1.5">
+                                <select id="maintBliSelect" onchange="updateMaintBliFromSelects()" class="px-2 py-0.5 text-[11px] font-mono font-semibold rounded bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300 border border-purple-200 dark:border-purple-800 focus:outline-none"></select>
+                                <select id="maintParSelect" onchange="updateMaintBliFromSelects()" class="px-2 py-0.5 text-[11px] font-mono font-semibold rounded bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300 border border-purple-200 dark:border-purple-800 focus:outline-none"></select>
+                            </div>
+                        </div>
+                        <div class="relative">
+                            <i class="fa-solid fa-diagram-project absolute left-3 top-1/2 -translate-y-1/2 text-purple-500 text-xs"></i>
+                            <input type="text" id="maintBli" list="bliSuggestions" oninput="checkMaintBliChange()" placeholder="Ex: Bloco 05 - Par 03" class="w-full pl-8 pr-3 py-2 text-sm font-mono rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500">
+                        </div>
+                        <label id="maintBliUpdateBox" class="hidden mt-2 flex items-start gap-2 text-[11px] text-purple-700 dark:text-purple-300 cursor-pointer">
+                            <input type="checkbox" id="maintBliUpdatePort" checked class="mt-0.5 accent-purple-600">
+                            <span>O bloco é diferente do cadastrado na porta (<b id="maintBliOld" class="font-mono"></b>). Atualizar a porta com o novo bloco/par ao salvar.</span>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <!-- Classificação -->
+                <fieldset class="space-y-3">
+                    <legend class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2"><i class="fa-solid fa-tags mr-1"></i>Classificação</legend>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label for="maintType" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Tipo de Serviço</label>
+                            <select id="maintType" class="field bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"></select>
+                        </div>
+                        <div>
+                            <label for="maintPriority" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Prioridade</label>
+                            <select id="maintPriority" class="field bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="low">Baixa</option>
+                                <option value="normal" selected>Normal</option>
+                                <option value="high">Alta</option>
+                                <option value="urgent">Urgente</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="maintStatus" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Situação da OS</label>
+                            <select id="maintStatus" onchange="onMaintStatusChange()" class="field bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="open">Aberta</option>
+                                <option value="progress">Em andamento</option>
+                                <option value="done">Concluída</option>
+                            </select>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- Descrição -->
+                <fieldset class="space-y-3">
+                    <legend class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2"><i class="fa-solid fa-clipboard-list mr-1"></i>Descrição</legend>
+                    <div>
+                        <p id="maintActionsLabel" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">Opções de solução <span class="text-slate-400 font-normal">(marque uma ou mais)</span></p>
+                        <div id="maintActions" role="group" aria-labelledby="maintActionsLabel" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+                    </div>
+                    <div>
+                        <label for="maintProblem" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Problema relatado / Diagnóstico (descrição)</label>
+                        <textarea id="maintProblem" rows="2" placeholder="Ex: Ramal sem tom de discagem. Teste no bloco indicou par rompido." class="field bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                    </div>
+                    <div>
+                        <label for="maintService" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Serviço executado (o que foi feito)</label>
+                        <textarea id="maintService" rows="3" placeholder="Ex: Substituído o par 03 pelo par 09 do Bloco 05, reconectado na porta 06, testado com sucesso." class="field bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                    </div>
+                    <div>
+                        <label for="maintMaterials" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Materiais / peças utilizados</label>
+                        <input type="text" id="maintMaterials" placeholder="Ex: 5 m de cabo CI-50, 1 conector RJ11" class="field bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                </fieldset>
+
+                <!-- Responsáveis e datas -->
+                <fieldset class="space-y-3">
+                    <legend class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2"><i class="fa-solid fa-user-gear mr-1"></i>Responsáveis e Prazos</legend>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="maintTechnician" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Técnico responsável <span class="text-rose-500">*</span></label>
+                            <input type="text" id="maintTechnician" list="techSuggestions" placeholder="Nome de quem executou" class="field bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <datalist id="techSuggestions"></datalist>
+                        </div>
+                        <div>
+                            <label for="maintRequester" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Solicitante</label>
+                            <input type="text" id="maintRequester" placeholder="Quem abriu o chamado" class="field bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label for="maintOpenedAt" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Abertura</label>
+                            <input type="datetime-local" id="maintOpenedAt" class="field bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label for="maintClosedAt" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Conclusão</label>
+                            <input type="datetime-local" id="maintClosedAt" class="field bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- Ação na porta -->
+                <div id="portActionBox" class="p-3 rounded-xl border border-blue-200 dark:border-blue-900/60 bg-blue-50/60 dark:bg-blue-950/20">
+                    <label for="maintPortAction" class="block text-xs font-semibold text-blue-800 dark:text-blue-300 mb-1"><i class="fa-solid fa-arrows-rotate mr-1"></i>Ao salvar, atualizar o status da porta para:</label>
+                    <select id="maintPortAction" class="field bg-white dark:bg-slate-950 border border-blue-200 dark:border-blue-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="none">Não alterar</option>
+                        <option value="maintenance">Em manutenção (bloquear porta)</option>
+                        <option value="occupied">Ocupada — ramal normalizado</option>
+                        <option value="free">Livre — remover ramal da porta</option>
+                    </select>
+                </div>
+
+                <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                    <button type="button" id="maintDeleteBtn" onclick="deleteMaintFromModal()" class="hidden px-3.5 py-2 text-xs font-semibold rounded-lg text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition">
+                        <i class="fa-solid fa-trash-can mr-1"></i>Excluir registro
+                    </button>
+                    <div class="flex items-center gap-2 ml-auto">
+                        <button type="button" id="maintPrintBtn" onclick="printOS(document.getElementById('maintId').value)" class="hidden px-4 py-2 text-xs font-semibold rounded-lg bg-slate-700 text-white hover:bg-slate-800 transition" title="Imprime a OS como está salva">
+                            <i class="fa-solid fa-print mr-1"></i>Imprimir OS
+                        </button>
+                        <button type="button" onclick="closeMaintModal()" class="px-4 py-2 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition">Cancelar</button>
+                        <button type="submit" class="px-5 py-2 text-xs font-semibold rounded-lg bg-[#004aad] text-white hover:bg-[#00287a] shadow-sm transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-floppy-disk"></i><span>Salvar Registro</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL DE CONFIRMAÇÃO ==================== -->
+    <div id="confirmModal" class="no-print fixed inset-0 z-[60] hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4 animate-fade-in">
+            <div class="flex items-center gap-3 text-amber-500">
+                <div class="w-10 h-10 rounded-full bg-amber-500/10 flex items-center justify-center"><i class="fa-solid fa-triangle-exclamation text-lg"></i></div>
+                <h3 id="confirmTitle" class="text-base font-bold text-slate-900 dark:text-white">Confirmar Ação</h3>
+            </div>
+            <p id="confirmMessage" class="text-sm text-slate-600 dark:text-slate-300">Tem certeza que deseja realizar esta operação?</p>
+            <div class="flex justify-end gap-2 pt-2">
+                <button onclick="closeConfirmModal()" class="px-4 py-2 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 transition">Cancelar</button>
+                <button id="confirmActionBtn" class="px-4 py-2 text-xs font-semibold rounded-lg bg-rose-600 text-white hover:bg-rose-700 transition">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST ==================== -->
+    <div id="toast" class="no-print fixed bottom-5 right-5 z-[70] transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 dark:bg-slate-800 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center gap-3 text-sm">
+            <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400"></i>
+            <span id="toastMessage">Operação realizada com sucesso!</span>
+        </div>
+    </div>
+
+    <!-- ==================== LÓGICA ==================== -->
+    <script>
+        const STORAGE_KEY = 'pabx_rack_manager_v1';
+        const MAINT_KEY = 'pabx_maintenance_log_v1';
+        const THEME_KEY = 'pabx_rack_theme';
+        const TECH_KEY = 'pabx_last_technician';
+
+        const MAINT_TYPES = [
+            'Corretiva',
+            'Preventiva',
+            'Instalação de ramal',
+            'Remanejamento / Mudança de porta',
+            'Troca de aparelho',
+            'Reparo de cabeamento / Par',
+            'Configuração na central',
+            'Vistoria / Teste'
+        ];
+        const MAINT_STATUS = {
+            open:     { label: 'Aberta',        badge: 'bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300 border-rose-200 dark:border-rose-800', border: 'border-l-rose-500',    print: ['#ffe4e6', '#be123c'] },
+            progress: { label: 'Em andamento',  badge: 'bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300 border-amber-200 dark:border-amber-800', border: 'border-l-amber-500', print: ['#fef3c7', '#b45309'] },
+            done:     { label: 'Concluída',     badge: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800', border: 'border-l-emerald-500', print: ['#dcfce7', '#166534'] }
+        };
+        const MAINT_PRIORITY = {
+            low:    { label: 'Baixa',   badge: 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300' },
+            normal: { label: 'Normal',  badge: 'bg-sky-100 text-sky-700 dark:bg-sky-950 dark:text-sky-300' },
+            high:   { label: 'Alta',    badge: 'bg-orange-100 text-orange-700 dark:bg-orange-950 dark:text-orange-300' },
+            urgent: { label: 'Urgente', badge: 'bg-rose-600 text-white' }
+        };
+
+        let pabxData = { C1: [], C2: [] };
+        let maintLog = [];
+        let maintFilters = { status: 'ALL', type: 'ALL', central: 'ALL' };
+        let currentTab = 'C1';
+        let confirmCallback = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            initBliOptions();
+            initMaintOptions();
+            loadData();
+            loadMaint();
+            updateDashboard();
+            setTab('C1');
+        });
+
+        // ==================== TEMA ====================
+        function initTheme() {
+            const savedTheme = safeGet(THEME_KEY);
+            const htmlEl = document.documentElement;
+            const iconEl = document.getElementById('themeIcon');
+            if (savedTheme === 'light') {
+                htmlEl.classList.remove('dark');
+                if (iconEl) iconEl.className = 'fa-solid fa-moon';
+            } else {
+                htmlEl.classList.add('dark');
+                if (iconEl) iconEl.className = 'fa-solid fa-sun';
+            }
+        }
+
+        function toggleTheme() {
+            const htmlEl = document.documentElement;
+            const iconEl = document.getElementById('themeIcon');
+            if (htmlEl.classList.contains('dark')) {
+                htmlEl.classList.remove('dark');
+                safeSet(THEME_KEY, 'light');
+                iconEl.className = 'fa-solid fa-moon';
+            } else {
+                htmlEl.classList.add('dark');
+                safeSet(THEME_KEY, 'dark');
+                iconEl.className = 'fa-solid fa-sun';
+            }
+        }
+
+        // ==================== BLOCOS / PARES ====================
+        function initBliOptions() {
+            const datalist = document.getElementById('bliSuggestions');
+            const bliSelect = document.getElementById('quickBliSelect');
+            const parSelect = document.getElementById('quickParSelect');
+            if (!datalist || !bliSelect || !parSelect) return;
+
+            let datalistHtml = '';
+            let bliOptionsHtml = '<option value="">Bloco...</option>';
+            let parOptionsHtml = '<option value="">Par...</option>';
+
+            for (let b = 1; b <= 13; b++) {
+                const bStr = String(b).padStart(2, '0');
+                bliOptionsHtml += `<option value="Bloco ${bStr}">Bloco ${bStr}</option>`;
+                for (let p = 1; p <= 10; p++) {
+                    datalistHtml += `<option value="Bloco ${bStr} - Par ${String(p).padStart(2, '0')}">`;
+                }
+            }
+            for (let p = 1; p <= 10; p++) {
+                const pStr = String(p).padStart(2, '0');
+                parOptionsHtml += `<option value="Par ${pStr}">Par ${pStr}</option>`;
+            }
+            datalist.innerHTML = datalistHtml;
+            bliSelect.innerHTML = bliOptionsHtml;
+            parSelect.innerHTML = parOptionsHtml;
+            document.getElementById('maintBliSelect').innerHTML = bliOptionsHtml;
+            document.getElementById('maintParSelect').innerHTML = parOptionsHtml;
+        }
+
+        function updateBliFromSelects() {
+            const bli = document.getElementById('quickBliSelect').value;
+            const par = document.getElementById('quickParSelect').value;
+            const inputBli = document.getElementById('inputBli');
+            if (bli && par) {
+                inputBli.value = `${bli} - ${par}`;
+            } else if (bli) {
+                inputBli.value = `${bli} - `;
+                inputBli.focus();
+            } else if (par) {
+                const match = inputBli.value.match(/^((?:Bloco|BLI)\s*\d+)/i);
+                if (match) {
+                    const num = match[1].replace(/\D/g, '').padStart(2, '0');
+                    inputBli.value = `Bloco ${num} - ${par}`;
+                } else {
+                    inputBli.value = par;
+                }
+            }
+        }
+
+        // ==================== DADOS DAS PORTAS ====================
+        function createEmptyCentral(centralCode) {
+            const ports = [];
+            for (let i = 1; i <= 32; i++) {
+                ports.push({ central: centralCode, port: i, status: 'free', extension: '', bli: '', sector: '', user: '', deviceType: 'Analógico', notes: '', updatedAt: null });
+            }
+            return ports;
+        }
+
+        function normalizePorts(list) {
+            return list.map(p => ({ extension: '', sector: '', user: '', notes: '', deviceType: 'Analógico', ...p, bli: (p.bli || '').replace(/^BLI\b/i, 'Bloco') }));
+        }
+
+        function loadData() {
+            try {
+                const raw = safeGet(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && Array.isArray(parsed.C1) && parsed.C1.length === 32 && Array.isArray(parsed.C2) && parsed.C2.length === 32) {
+                        pabxData = { C1: normalizePorts(parsed.C1), C2: normalizePorts(parsed.C2) };
+                        return;
+                    }
+                }
+            } catch (e) {
+                console.error('Erro ao ler dados:', e);
+            }
+            pabxData = { C1: createEmptyCentral('C1'), C2: createEmptyCentral('C2') };
+            saveDataToStorage();
+        }
+
+        function saveDataToStorage() {
+            if (!safeSet(STORAGE_KEY, JSON.stringify(pabxData))) {
+                showToast('Erro ao salvar dados no navegador!', 'error');
+            }
+            updateDashboard();
+        }
+
+        // ==================== DADOS DE MANUTENÇÃO ====================
+        function loadMaint() {
+            try {
+                const raw = safeGet(MAINT_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                maintLog = Array.isArray(parsed) ? parsed : [];
+            } catch (e) {
+                maintLog = [];
+            }
+        }
+
+        function saveMaintToStorage() {
+            if (!safeSet(MAINT_KEY, JSON.stringify(maintLog))) {
+                showToast('Erro ao salvar o registro de manutenção!', 'error');
+            }
+            updateDashboard();
+        }
+
+        const MAINT_ACTIONS = [
+            ['Troca de aparelho', 'fa-phone'],
+            ['Substituição de cabo', 'fa-plug'],
+            ['Troca de conector', 'fa-ethernet'],
+            ['Remanejamento de par / bloco', 'fa-diagram-project'],
+            ['Troca de porta na central', 'fa-right-left'],
+            ['Reconfiguração de ramal', 'fa-sliders']
+        ];
+
+        function actionsText(m) { return (m.actions || []).join(', '); }
+
+        function getSelectedActions() {
+            return [...document.querySelectorAll('#maintActions input:checked')].map(i => i.value);
+        }
+
+        function setSelectedActions(list) {
+            document.querySelectorAll('#maintActions input').forEach(i => { i.checked = (list || []).includes(i.value); });
+        }
+
+        function initMaintOptions() {
+            document.getElementById('maintActions').innerHTML = MAINT_ACTIONS.map(([label, icon]) => `
+                <label class="cursor-pointer">
+                    <input type="checkbox" value="${label}" class="peer sr-only">
+                    <span class="flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-300 peer-checked:border-blue-600 peer-checked:bg-blue-600 peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-blue-400 transition">
+                        <i class="fa-solid ${icon} w-4 text-center"></i>${label}
+                    </span>
+                </label>`).join('');
+            document.getElementById('maintType').innerHTML = MAINT_TYPES.map(t => `<option value="${t}">${t}</option>`).join('');
+        }
+
+        function nextOsNumber() {
+            const year = new Date().getFullYear();
+            const prefix = `OS-${year}-`;
+            const max = maintLog
+                .filter(m => (m.os || '').startsWith(prefix))
+                .reduce((acc, m) => Math.max(acc, parseInt(m.os.slice(prefix.length), 10) || 0), 0);
+            return prefix + String(max + 1).padStart(4, '0');
+        }
+
+        function openOsForPort(central, port) {
+            return maintLog.filter(m => m.central === central && m.port === port && m.status !== 'done');
+        }
+
+        // ==================== DASHBOARD ====================
+        function updateDashboard() {
+            const count = (list, s) => list.filter(p => p.status === s).length;
+            const c1Occ = count(pabxData.C1, 'occupied'), c2Occ = count(pabxData.C2, 'occupied');
+            const c1Free = count(pabxData.C1, 'free'), c2Free = count(pabxData.C2, 'free');
+            const c1Maint = count(pabxData.C1, 'maintenance'), c2Maint = count(pabxData.C2, 'maintenance');
+
+            const totalOcc = c1Occ + c2Occ, totalFree = c1Free + c2Free;
+            document.getElementById('statOccupied').textContent = totalOcc;
+            document.getElementById('statOccupiedPct').textContent = `(${Math.round((totalOcc / 64) * 100)}%)`;
+            document.getElementById('statSubOccupied').textContent = `Central 01: ${c1Occ} | Central 02: ${c2Occ}`;
+            document.getElementById('statFree').textContent = totalFree;
+            document.getElementById('statFreePct').textContent = `(${Math.round((totalFree / 64) * 100)}%)`;
+            document.getElementById('statSubFree').textContent = `Central 01: ${c1Free} | Central 02: ${c2Free}`;
+            document.getElementById('statMaint').textContent = c1Maint + c2Maint;
+
+            const openOS = maintLog.filter(m => m.status !== 'done').length;
+            document.getElementById('statOpenOS').innerHTML = openOS > 0
+                ? `<span class="text-rose-600 dark:text-rose-400 font-semibold">${openOS} OS em aberto</span> • ver registros`
+                : 'Nenhuma OS em aberto';
+            const tabCount = document.getElementById('tabMaintCount');
+            tabCount.textContent = openOS;
+            tabCount.classList.toggle('hidden', openOS === 0);
+        }
+
+        // ==================== ABAS ====================
+        function setTab(tab) {
+            currentTab = tab;
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-white', 'dark:bg-slate-800', 'text-blue-600', 'dark:text-blue-400', 'shadow-sm');
+                btn.classList.add('text-slate-600', 'dark:text-slate-400', 'hover:text-slate-900', 'dark:hover:text-white');
+            });
+            const activeBtn = document.getElementById(`tab-${tab}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-slate-600', 'dark:text-slate-400', 'hover:text-slate-900', 'dark:hover:text-white');
+                activeBtn.classList.add('bg-white', 'dark:bg-slate-800', 'text-blue-600', 'dark:text-blue-400', 'shadow-sm');
+            }
+
+            const isMaint = tab === 'MAINT';
+            document.getElementById('statusFilter').classList.toggle('hidden', isMaint);
+            document.getElementById('legendBar').classList.toggle('hidden', isMaint);
+            document.getElementById('searchInput').placeholder = isMaint
+                ? 'Buscar OS, ramal, setor, técnico, serviço executado...'
+                : 'Buscar ramal, bloco, setor, usuário ou porta...';
+            document.getElementById('csvBtnLabel').textContent = isMaint ? 'Exportar Histórico' : 'Excel / CSV';
+            document.getElementById('printBtnLabel').textContent = isMaint ? 'Relatório de Manutenção' : 'Imprimir / PDF';
+
+            renderCurrentView();
+        }
+
+        function clearSearch() {
+            document.getElementById('searchInput').value = '';
+            renderCurrentView();
+        }
+
+        function getSearchTerm() {
+            const term = document.getElementById('searchInput').value.trim().toLowerCase();
+            document.getElementById('clearSearchBtn').classList.toggle('hidden', term.length === 0);
+            return term;
+        }
+
+        function filterPorts(portsList) {
+            const searchTerm = getSearchTerm();
+            const statusFilter = document.getElementById('statusFilter').value;
+            return portsList.filter(p => {
+                if (statusFilter !== 'ALL' && p.status !== statusFilter) return false;
+                if (searchTerm) {
+                    const pf = String(p.port).padStart(2, '0');
+                    const portStr = `porta ${pf} p${pf} ${p.port}`;
+                    const centralStr = p.central === 'C1' ? 'central 01 c01 c1' : 'central 02 c02 c2';
+                    const searchable = `${portStr} ${centralStr} ${p.extension} ${p.bli || ''} ${p.sector} ${p.user} ${p.deviceType} ${p.notes}`.toLowerCase();
+                    return searchable.includes(searchTerm);
+                }
+                return true;
+            });
+        }
+
+        function renderCurrentView() {
+            const container = document.getElementById('portsContainer');
+            if (currentTab === 'C1' || currentTab === 'C2') {
+                const centralName = currentTab === 'C1' ? 'Central Telefônica 01' : 'Central Telefônica 02';
+                renderGrid(container, filterPorts(pabxData[currentTab]), centralName);
+            } else if (currentTab === 'MAINT') {
+                renderMaintenanceView(container);
+            } else {
+                renderTable(container, filterPorts([...pabxData.C1, ...pabxData.C2]));
+            }
+        }
+
+        // ==================== GRID DE PORTAS ====================
+        function renderGrid(container, ports, centralTitle) {
+            if (ports.length === 0) {
+                container.innerHTML = emptyState('fa-filter-circle-xmark', 'Nenhuma porta encontrada', `Tente limpar os filtros ou buscar por outro termo na ${centralTitle}.`);
+                return;
+            }
+
+            let html = `
+                <div class="mb-3 flex items-center justify-between">
+                    <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-2">
+                        <i class="fa-solid fa-microchip text-blue-500"></i>${centralTitle} • Exibindo ${ports.length} de 32 portas
+                    </h2>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5">`;
+
+            ports.forEach(p => {
+                const pf = String(p.port).padStart(2, '0');
+                const openOS = openOsForPort(p.central, p.port);
+
+                let cardBorder = 'border-slate-200 dark:border-slate-800 hover:border-emerald-400 dark:hover:border-emerald-600';
+                let badgeBg = 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-400 border-emerald-200 dark:border-emerald-800/60';
+                let statusLabel = 'LIVRE';
+                let ledColor = 'bg-emerald-500';
+
+                if (p.status === 'occupied') {
+                    cardBorder = 'border-blue-200 dark:border-blue-900/70 bg-blue-50/30 dark:bg-blue-950/10 hover:border-blue-500';
+                    badgeBg = 'bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300 border-blue-200 dark:border-blue-800';
+                    statusLabel = 'OCUPADA';
+                    ledColor = 'bg-blue-500 shadow-[0_0_8px_rgba(59,130,246,0.8)]';
+                } else if (p.status === 'maintenance') {
+                    cardBorder = 'border-amber-200 dark:border-amber-900/70 bg-amber-50/30 dark:bg-amber-950/10 hover:border-amber-500';
+                    badgeBg = 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 border-amber-200 dark:border-amber-800';
+                    statusLabel = 'MANUTENÇÃO';
+                    ledColor = 'bg-amber-500 animate-pulse';
+                }
+
+                const osFlag = openOS.length
+                    ? `<span class="absolute top-0 right-0 px-1.5 py-0.5 rounded-bl-lg bg-rose-500 text-white text-[9px] font-bold" title="${openOS.length} OS em aberto"><i class="fa-solid fa-screwdriver-wrench mr-0.5"></i>${escapeHtml(openOS[0].os)}</span>`
+                    : '';
+
+                html += `
+                    <div onclick="openPortModal('${p.central}', ${p.port})" class="group cursor-pointer bg-white dark:bg-slate-900 rounded-xl p-3.5 border ${cardBorder} shadow-sm hover:shadow-md transition-all flex flex-col justify-between relative overflow-hidden">
+                        ${osFlag}
+                        <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100 dark:border-slate-800/80 ${openOS.length ? 'mt-2.5' : ''}">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full ${ledColor}"></span>
+                                <span class="font-mono font-bold text-sm text-slate-800 dark:text-slate-100">PORTA ${pf}</span>
+                            </div>
+                            <span class="px-2 py-0.5 text-[10px] font-bold tracking-wider rounded-md border ${badgeBg}">${statusLabel}</span>
+                        </div>
+                        <div class="py-2.5 flex-1 flex flex-col justify-center">
+                            ${p.status === 'free' ? `
+                                <div class="text-center py-3 text-slate-400 dark:text-slate-500 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition">
+                                    <i class="fa-solid fa-plus-circle text-lg mb-1 block"></i>
+                                    <span class="text-xs font-medium">Porta Disponível</span>
+                                    ${p.bli ? `<span class="mt-1.5 inline-block px-2 py-0.5 rounded font-mono text-[10px] font-semibold bg-purple-100 text-purple-700 dark:bg-purple-950/80 dark:text-purple-300 border border-purple-200 dark:border-purple-800/60">${escapeHtml(p.bli)}</span>` : ''}
+                                </div>
+                            ` : `
+                                <div class="flex items-center justify-between mb-1.5 gap-1">
+                                    <div>
+                                        <span class="text-[10px] uppercase font-semibold text-slate-400 block leading-none">Ramal</span>
+                                        <span class="font-mono text-xl font-bold ${p.status === 'occupied' ? 'text-blue-600 dark:text-blue-400' : 'text-amber-600 dark:text-amber-400'}">${escapeHtml(p.extension) || '---'}</span>
+                                    </div>
+                                    ${p.bli ? `<span class="px-2 py-1 rounded-md font-mono text-[11px] font-bold bg-purple-100 text-purple-800 dark:bg-purple-950/90 dark:text-purple-300 border border-purple-200 dark:border-purple-800 truncate max-w-[58%]" title="Bloco Telefônico: ${escapeHtml(p.bli)}"><i class="fa-solid fa-diagram-project text-[9px] mr-1"></i>${escapeHtml(p.bli)}</span>` : ''}
+                                </div>
+                                <div class="space-y-1 text-xs">
+                                    <div class="flex items-center gap-1.5 text-slate-700 dark:text-slate-200 font-semibold truncate" title="${escapeHtml(p.sector)}">
+                                        <i class="fa-solid fa-building text-[10px] text-slate-400 w-3.5"></i><span class="truncate">${escapeHtml(p.sector) || 'Setor não informado'}</span>
+                                    </div>
+                                    <div class="flex items-center gap-1.5 text-slate-500 dark:text-slate-400 truncate" title="${escapeHtml(p.user)}">
+                                        <i class="fa-solid fa-user text-[10px] text-slate-400 w-3.5"></i><span class="truncate">${escapeHtml(p.user) || 'Sem responsável'}</span>
+                                    </div>
+                                </div>
+                            `}
+                        </div>
+                        <div class="pt-2 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400">
+                            <span class="truncate max-w-[65%]" title="${escapeHtml(p.notes)}">
+                                ${p.notes ? `<i class="fa-solid fa-tag mr-1 text-slate-400"></i>${escapeHtml(p.notes)}` : (p.status !== 'free' ? escapeHtml(p.deviceType) : 'Clique para configurar')}
+                            </span>
+                            <span class="text-blue-500 opacity-0 group-hover:opacity-100 transition font-medium">Editar <i class="fa-solid fa-pen text-[9px] ml-0.5"></i></span>
+                        </div>
+                    </div>`;
+            });
+
+            container.innerHTML = html + '</div>';
+        }
+
+        // ==================== TABELA GERAL ====================
+        function renderTable(container, ports) {
+            if (ports.length === 0) {
+                container.innerHTML = emptyState('fa-filter-circle-xmark', 'Nenhum registro encontrado', 'Ajuste os filtros de busca para visualizar as portas.');
+                return;
+            }
+
+            let html = `
+                <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+                    <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Lista Consolidada • ${ports.length} portas exibidas</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50 dark:bg-slate-850 border-b border-slate-200 dark:border-slate-800 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                                    <th class="py-3 px-4">Central</th><th class="py-3 px-4">Porta</th><th class="py-3 px-4">Status</th><th class="py-3 px-4">Ramal</th>
+                                    <th class="py-3 px-4">Bloco</th><th class="py-3 px-4">Setor</th><th class="py-3 px-4">Responsável</th><th class="py-3 px-4">Aparelho</th>
+                                    <th class="py-3 px-4">Obs. Técnica</th><th class="py-3 px-4">OS</th><th class="py-3 px-4 text-right">Ação</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-xs">`;
+
+            ports.forEach(p => {
+                const pf = String(p.port).padStart(2, '0');
+                const centralLabel = p.central === 'C1' ? 'Central 01' : 'Central 02';
+                const centralBadge = p.central === 'C1' ? 'bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300' : 'bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300';
+                let statusBadge = '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400">Livre</span>';
+                if (p.status === 'occupied') statusBadge = '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300">Ocupada</span>';
+                else if (p.status === 'maintenance') statusBadge = '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-400">Manutenção</span>';
+                const openOS = openOsForPort(p.central, p.port);
+
+                html += `
+                    <tr onclick="openPortModal('${p.central}', ${p.port})" class="cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
+                        <td class="py-2.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded font-semibold text-[11px] ${centralBadge}">${centralLabel}</span></td>
+                        <td class="py-2.5 px-4 font-mono font-bold text-slate-700 dark:text-slate-200 whitespace-nowrap">Porta ${pf}</td>
+                        <td class="py-2.5 px-4 whitespace-nowrap">${statusBadge}</td>
+                        <td class="py-2.5 px-4 font-mono font-bold text-sm ${p.status === 'occupied' ? 'text-blue-600 dark:text-blue-400' : 'text-slate-400'}">${escapeHtml(p.extension) || '-'}</td>
+                        <td class="py-2.5 px-4 whitespace-nowrap">${p.bli ? `<span class="px-2 py-0.5 rounded font-mono text-[11px] font-semibold bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300 border border-purple-200 dark:border-purple-800/60">${escapeHtml(p.bli)}</span>` : '<span class="text-slate-400">-</span>'}</td>
+                        <td class="py-2.5 px-4 font-medium text-slate-800 dark:text-slate-200">${escapeHtml(p.sector) || '-'}</td>
+                        <td class="py-2.5 px-4 text-slate-600 dark:text-slate-300">${escapeHtml(p.user) || '-'}</td>
+                        <td class="py-2.5 px-4 text-slate-500 dark:text-slate-400 whitespace-nowrap">${p.status !== 'free' ? escapeHtml(p.deviceType) : '-'}</td>
+                        <td class="py-2.5 px-4 text-slate-500 dark:text-slate-400 max-w-xs truncate" title="${escapeHtml(p.notes)}">${escapeHtml(p.notes) || '-'}</td>
+                        <td class="py-2.5 px-4 whitespace-nowrap">${openOS.length ? `<span class="px-2 py-0.5 rounded font-mono text-[10px] font-bold bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300">${escapeHtml(openOS[0].os)}</span>` : '<span class="text-slate-400">-</span>'}</td>
+                        <td class="py-2.5 px-4 text-right whitespace-nowrap"><button class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-blue-600 dark:text-blue-400 hover:bg-blue-600 hover:text-white transition font-medium">Editar</button></td>
+                    </tr>`;
+            });
+
+            container.innerHTML = html + '</tbody></table></div></div>';
+        }
+
+        // ==================== ÁREA DE MANUTENÇÃO ====================
+        function getFilteredMaint() {
+            const term = getSearchTerm();
+            const order = { open: 0, progress: 1, done: 2 };
+            return maintLog
+                .filter(m => {
+                    if (maintFilters.status !== 'ALL' && m.status !== maintFilters.status) return false;
+                    if (maintFilters.type !== 'ALL' && m.type !== maintFilters.type) return false;
+                    if (maintFilters.central !== 'ALL' && m.central !== maintFilters.central) return false;
+                    if (term) {
+                        const text = `${m.os} ${locationText(m)} ${m.extension} ${m.bli || ''} ${m.sector} ${m.type} ${actionsText(m)} ${MAINT_STATUS[m.status]?.label} ${m.problem} ${m.service} ${m.materials} ${m.technician} ${m.requester}`.toLowerCase();
+                        return text.includes(term);
+                    }
+                    return true;
+                })
+                .sort((a, b) => (order[a.status] - order[b.status]) || String(b.openedAt).localeCompare(String(a.openedAt)));
+        }
+
+        function setMaintFilter(key, value) {
+            maintFilters[key] = value;
+            renderCurrentView();
+        }
+
+        function renderMaintenanceView(container) {
+            const list = getFilteredMaint();
+            const openCount = maintLog.filter(m => m.status === 'open').length;
+            const progressCount = maintLog.filter(m => m.status === 'progress').length;
+            const thirtyDaysAgo = Date.now() - 30 * 24 * 3600 * 1000;
+            const doneList = maintLog.filter(m => m.status === 'done');
+            const done30 = doneList.filter(m => new Date(m.closedAt).getTime() >= thirtyDaysAgo).length;
+            const durations = doneList.map(m => new Date(m.closedAt) - new Date(m.openedAt)).filter(d => !isNaN(d) && d >= 0);
+            const avg = durations.length ? formatDuration(durations.reduce((a, b) => a + b, 0) / durations.length) : '—';
+
+            const statCard = (label, value, icon, color, sub) => `
+                <div class="bg-white dark:bg-slate-900 rounded-xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-lg ${color} flex items-center justify-center shrink-0"><i class="fa-solid ${icon}"></i></div>
+                    <div class="min-w-0">
+                        <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">${label}</p>
+                        <p class="text-xl font-bold font-mono text-slate-900 dark:text-white leading-tight">${value}</p>
+                        ${sub ? `<p class="text-[11px] text-slate-400">${sub}</p>` : ''}
+                    </div>
+                </div>`;
+
+            const selectCls = 'px-3 py-1.5 text-xs rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500';
+            const opt = (val, label, cur) => `<option value="${val}" ${cur === val ? 'selected' : ''}>${label}</option>`;
+
+            let html = `
+                <div class="space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                        <div>
+                            <h2 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2"><i class="fa-solid fa-screwdriver-wrench text-amber-500"></i>Registro de Manutenções</h2>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Ordens de serviço da telefonia: defeitos, instalações e tudo o que foi executado nas centrais.</p>
+                        </div>
+                        <button onclick="openMaintModal()" class="px-4 py-2.5 text-sm font-semibold rounded-lg bg-[#004aad] text-white hover:bg-[#00287a] shadow-sm transition flex items-center gap-2 self-start sm:self-auto">
+                            <i class="fa-solid fa-plus"></i>Nova Manutenção
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                        ${statCard('Abertas', openCount, 'fa-folder-open', 'bg-rose-100 text-rose-600 dark:bg-rose-950/60 dark:text-rose-400', 'aguardando atendimento')}
+                        ${statCard('Em andamento', progressCount, 'fa-person-digging', 'bg-amber-100 text-amber-600 dark:bg-amber-950/60 dark:text-amber-400', 'em execução')}
+                        ${statCard('Concluídas', done30, 'fa-circle-check', 'bg-emerald-100 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400', 'últimos 30 dias')}
+                        ${statCard('Tempo médio', avg, 'fa-stopwatch', 'bg-sky-100 text-sky-600 dark:bg-sky-950/60 dark:text-sky-400', 'abertura → conclusão')}
+                    </div>
+
+                    <div class="bg-white dark:bg-slate-900 rounded-xl px-4 py-3 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-wrap items-center gap-2 text-xs">
+                        <span class="font-semibold text-slate-600 dark:text-slate-300 mr-1"><i class="fa-solid fa-filter mr-1"></i>Filtrar:</span>
+                        <select class="${selectCls}" onchange="setMaintFilter('status', this.value)">
+                            ${opt('ALL', 'Todas as situações', maintFilters.status)}${opt('open', 'Abertas', maintFilters.status)}${opt('progress', 'Em andamento', maintFilters.status)}${opt('done', 'Concluídas', maintFilters.status)}
+                        </select>
+                        <select class="${selectCls}" onchange="setMaintFilter('type', this.value)">
+                            ${opt('ALL', 'Todos os tipos', maintFilters.type)}${MAINT_TYPES.map(t => opt(t, t, maintFilters.type)).join('')}
+                        </select>
+                        <select class="${selectCls}" onchange="setMaintFilter('central', this.value)">
+                            ${opt('ALL', 'Todas as centrais', maintFilters.central)}${opt('C1', 'Central 01', maintFilters.central)}${opt('C2', 'Central 02', maintFilters.central)}${opt('GERAL', 'Geral / Infraestrutura', maintFilters.central)}
+                        </select>
+                        <span class="ml-auto text-slate-400">${list.length} de ${maintLog.length} registros</span>
+                    </div>`;
+
+            if (list.length === 0) {
+                html += maintLog.length === 0
+                    ? emptyState('fa-clipboard-check', 'Nenhuma manutenção registrada ainda', 'Clique em "Nova Manutenção" sempre que fizer um serviço para manter o histórico da telefonia.')
+                    : emptyState('fa-filter-circle-xmark', 'Nenhum registro encontrado', 'Ajuste os filtros ou o termo de busca.');
+            } else {
+                html += '<div class="space-y-3">' + list.map(renderMaintCard).join('') + '</div>';
+            }
+
+            container.innerHTML = html + '</div>';
+        }
+
+        function renderMaintCard(m) {
+            const st = MAINT_STATUS[m.status] || MAINT_STATUS.open;
+            const pr = MAINT_PRIORITY[m.priority] || MAINT_PRIORITY.normal;
+            const duration = m.status === 'done' && m.closedAt ? formatDuration(new Date(m.closedAt) - new Date(m.openedAt)) : '';
+            return `
+                <article class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 border-l-4 ${st.border} shadow-sm p-4 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="font-mono font-bold text-sm text-slate-900 dark:text-white">${escapeHtml(m.os)}</span>
+                            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold border ${st.badge}">${st.label}</span>
+                            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${pr.badge}">${pr.label}</span>
+                            <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">${escapeHtml(m.type)}</span>
+                        </div>
+                        <span class="text-[11px] text-slate-500 dark:text-slate-400"><i class="fa-regular fa-calendar mr-1"></i>Aberta em ${fmtDate(m.openedAt)}</span>
+                    </div>
+
+                    <div class="flex flex-wrap gap-x-5 gap-y-1 text-xs text-slate-600 dark:text-slate-300">
+                        <span><i class="fa-solid fa-location-dot text-slate-400 mr-1"></i><b>${escapeHtml(locationText(m))}</b></span>
+                        ${m.extension ? `<span><i class="fa-solid fa-hashtag text-slate-400 mr-1"></i>Ramal <b class="font-mono">${escapeHtml(m.extension)}</b></span>` : ''}
+                        ${m.bli ? `<span class="px-1.5 rounded font-mono font-semibold bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300 border border-purple-200 dark:border-purple-800"><i class="fa-solid fa-diagram-project text-[9px] mr-1"></i>${escapeHtml(m.bli)}</span>` : ''}
+                        ${m.sector ? `<span><i class="fa-solid fa-building text-slate-400 mr-1"></i>${escapeHtml(m.sector)}</span>` : ''}
+                        <span><i class="fa-solid fa-user-gear text-slate-400 mr-1"></i>Técnico: ${escapeHtml(m.technician) || '-'}</span>
+                        ${m.requester ? `<span><i class="fa-solid fa-user text-slate-400 mr-1"></i>Solicitante: ${escapeHtml(m.requester)}</span>` : ''}
+                    </div>
+
+                    ${(m.actions || []).length ? `<div class="flex flex-wrap gap-1.5">${m.actions.map(a => `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-200 dark:bg-blue-950/50 dark:text-blue-300 dark:border-blue-900"><i class="fa-solid fa-check mr-1"></i>${escapeHtml(a)}</span>`).join('')}</div>` : ''}
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                        <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-950/50 border border-slate-100 dark:border-slate-800">
+                            <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Problema / Diagnóstico</p>
+                            <p class="text-slate-700 dark:text-slate-200 whitespace-pre-line">${escapeHtml(m.problem) || '-'}</p>
+                        </div>
+                        <div class="p-3 rounded-lg ${m.service ? 'bg-emerald-50/70 dark:bg-emerald-950/20 border-emerald-100 dark:border-emerald-900/40' : 'bg-slate-50 dark:bg-slate-950/50 border-slate-100 dark:border-slate-800'} border">
+                            <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Serviço executado</p>
+                            <p class="text-slate-700 dark:text-slate-200 whitespace-pre-line">${escapeHtml(m.service) || '<span class="italic text-slate-400">Ainda não informado</span>'}</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400">
+                        <div class="flex flex-wrap gap-x-4 gap-y-1">
+                            ${m.materials ? `<span><i class="fa-solid fa-box-open mr-1"></i>${escapeHtml(m.materials)}</span>` : ''}
+                            ${m.status === 'done' ? `<span><i class="fa-solid fa-flag-checkered mr-1"></i>Concluída em ${fmtDate(m.closedAt)}${duration ? ` • ${duration}` : ''}</span>` : ''}
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            ${m.status !== 'done' ? `<button onclick="completeMaint('${m.id}')" class="px-2.5 py-1 rounded-md font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition"><i class="fa-solid fa-check mr-1"></i>Concluir</button>` : ''}
+                            <button onclick="printOS('${m.id}')" class="px-2.5 py-1 rounded-md font-semibold bg-slate-100 text-slate-700 hover:bg-slate-700 hover:text-white dark:bg-slate-800 dark:text-slate-200 transition" title="Imprimir esta OS"><i class="fa-solid fa-print mr-1"></i>Imprimir OS</button>
+                            <button onclick="openMaintModal('${m.id}')" class="px-2.5 py-1 rounded-md font-semibold bg-slate-100 text-blue-600 hover:bg-blue-600 hover:text-white dark:bg-slate-800 dark:text-blue-400 transition"><i class="fa-solid fa-pen mr-1"></i>Editar</button>
+                            <button onclick="deleteMaint('${m.id}')" class="px-2 py-1 rounded-md text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition" title="Excluir"><i class="fa-solid fa-trash-can"></i></button>
+                        </div>
+                    </div>
+                </article>`;
+        }
+
+        // ==================== MODAL DE MANUTENÇÃO ====================
+        function openMaintModal(id = null, preset = {}) {
+            const rec = id ? maintLog.find(m => m.id === id) : null;
+            const data = rec ? { ...rec } : {
+                os: nextOsNumber(),
+                central: preset.central || 'C1',
+                port: preset.port || null,
+                type: 'Corretiva',
+                priority: 'normal',
+                status: 'open',
+                problem: '', service: '', materials: '',
+                technician: safeGet(TECH_KEY) || '',
+                requester: '',
+                openedAt: nowLocal(),
+                closedAt: ''
+            };
+            Object.assign(data, preset.override || {});
+
+            document.getElementById('maintId').value = rec ? rec.id : '';
+            document.getElementById('maintModalTitle').textContent = rec ? 'Editar Manutenção' : 'Registrar Manutenção';
+            document.getElementById('maintOsLabel').textContent = data.os;
+            document.getElementById('maintCentral').value = data.central;
+            populateMaintPorts(data.port);
+            document.getElementById('maintType').value = data.type;
+            document.getElementById('maintPriority').value = data.priority || 'normal';
+            document.getElementById('maintStatus').value = data.status;
+            document.getElementById('maintProblem').value = data.problem || '';
+            document.getElementById('maintService').value = data.service || '';
+            document.getElementById('maintMaterials').value = data.materials || '';
+            setSelectedActions(data.actions);
+            syncMaintExt();
+            if (rec && rec.extension) document.getElementById('maintExt').value = rec.extension;
+            document.getElementById('extSuggestions').innerHTML = ['C1', 'C2'].flatMap(c => pabxData[c].filter(p => p.extension)
+                .map(p => `<option value="${escapeHtml(p.extension)}">${c === 'C1' ? 'Central 01' : 'Central 02'} • Porta ${p.port} ${escapeHtml(p.bli || '')}</option>`)).join('');
+            setMaintBli(rec ? (rec.bli || '') : (currentMaintPortObj()?.bli || ''));
+            document.getElementById('maintTechnician').value = data.technician || '';
+            document.getElementById('maintRequester').value = data.requester || '';
+            document.getElementById('maintOpenedAt').value = data.openedAt || nowLocal();
+            document.getElementById('maintClosedAt').value = data.closedAt || '';
+            document.getElementById('maintDeleteBtn').classList.toggle('hidden', !rec);
+            document.getElementById('maintPrintBtn').classList.toggle('hidden', !rec);
+
+            const techs = [...new Set(maintLog.map(m => m.technician).filter(Boolean))];
+            document.getElementById('techSuggestions').innerHTML = techs.map(t => `<option value="${escapeHtml(t)}">`).join('');
+
+            onMaintStatusChange(true);
+            if (preset.override && preset.override.status === 'done') onMaintStatusChange();
+
+            const modal = document.getElementById('maintModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => document.getElementById(data.status === 'done' ? 'maintService' : 'maintProblem').focus(), 100);
+        }
+
+        function closeMaintModal() {
+            const modal = document.getElementById('maintModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function populateMaintPorts(selectedPort) {
+            const central = document.getElementById('maintCentral').value;
+            const sel = document.getElementById('maintPort');
+            if (central === 'GERAL') {
+                sel.innerHTML = '<option value="">— Não se aplica —</option>';
+                sel.disabled = true;
+            } else {
+                sel.disabled = false;
+                let html = '<option value="">— Sem porta específica —</option>';
+                pabxData[central].forEach(p => {
+                    const pf = String(p.port).padStart(2, '0');
+                    const info = p.extension ? ` — Ramal ${p.extension}${p.sector ? ' (' + p.sector + ')' : ''}` : (p.status === 'free' ? ' — livre' : '');
+                    html += `<option value="${p.port}" ${selectedPort === p.port ? 'selected' : ''}>Porta ${pf}${escapeHtml(info)}</option>`;
+                });
+                sel.innerHTML = html;
+            }
+            onMaintPortChange();
+        }
+
+        function findPortsByExtension(ext) {
+            return ['C1', 'C2'].flatMap(c => pabxData[c]
+                .filter(p => String(p.extension || '').trim() === ext)
+                .map(p => ({ central: c, p })));
+        }
+
+        function syncMaintExt() {
+            document.getElementById('maintExt').value = currentMaintPortObj()?.extension || '';
+            document.getElementById('maintExtMsg').classList.add('hidden');
+        }
+
+        function onMaintExtInput() {
+            const ext = document.getElementById('maintExt').value.trim();
+            const msg = document.getElementById('maintExtMsg');
+            const found = ext ? findPortsByExtension(ext) : [];
+            const central = document.getElementById('maintCentral');
+            if (found.length) {
+                const { central: c, p } = found[0];
+                central.value = c;
+                populateMaintPorts(p.port);
+                document.getElementById('maintPort').value = p.port;
+                onMaintPortChange();
+                setMaintBli(p.bli || '');
+                checkMaintBliChange();
+            } else if (document.getElementById('maintPort').value) {
+                // ramal incompleto ou inexistente: não deixa a porta anterior selecionada
+                populateMaintPorts(null);
+                document.getElementById('maintPort').value = '';
+                onMaintPortChange();
+                setMaintBli('');
+                checkMaintBliChange();
+            }
+            document.getElementById('maintExt').value = ext;
+            msg.textContent = !ext ? '' : !found.length ? 'Ramal não cadastrado em nenhuma porta.' : found.length > 1 ? 'Atenção: ramal repetido em mais de uma porta. Confira a porta.' : '';
+            msg.classList.toggle('hidden', !msg.textContent);
+        }
+
+        function onMaintCentralChange() { populateMaintPorts(null); }
+
+        function onMaintPortChange() {
+            const central = document.getElementById('maintCentral').value;
+            const portVal = parseInt(document.getElementById('maintPort').value, 10);
+            const info = document.getElementById('maintPortInfo');
+            const actionBox = document.getElementById('portActionBox');
+            if (central === 'GERAL' || !portVal) {
+                info.classList.add('hidden');
+                actionBox.classList.add('hidden');
+                return;
+            }
+            const p = pabxData[central].find(x => x.port === portVal);
+            const statusTxt = { free: 'Livre', occupied: 'Ocupada', maintenance: 'Em manutenção' }[p.status];
+            info.innerHTML = `<i class="fa-solid fa-circle-info mr-1 text-slate-400"></i>Situação atual: <b>${statusTxt}</b>` +
+                (p.extension ? ` • Ramal <b class="font-mono">${escapeHtml(p.extension)}</b>` : '') +
+                (p.sector ? ` • ${escapeHtml(p.sector)}` : '') +
+                (p.user ? ` • ${escapeHtml(p.user)}` : '') +
+                (p.bli ? ` • ${escapeHtml(p.bli)}` : '');
+            info.classList.remove('hidden');
+            actionBox.classList.remove('hidden');
+            setMaintBli(p.bli || '');
+            suggestPortAction();
+        }
+
+        function currentMaintPortObj() {
+            const central = document.getElementById('maintCentral').value;
+            const portVal = parseInt(document.getElementById('maintPort').value, 10);
+            return (central !== 'GERAL' && portVal) ? pabxData[central].find(x => x.port === portVal) : null;
+        }
+
+        function setMaintBli(value) {
+            document.getElementById('maintBli').value = value || '';
+            const match = (value || '').match(/(?:Bloco|BLI)\s*(\d+)(?:\s*-\s*Par\s*(\d+))?/i);
+            document.getElementById('maintBliSelect').value = match ? `Bloco ${match[1].padStart(2, '0')}` : '';
+            document.getElementById('maintParSelect').value = match && match[2] ? `Par ${match[2].padStart(2, '0')}` : '';
+            checkMaintBliChange();
+        }
+
+        function updateMaintBliFromSelects() {
+            const bli = document.getElementById('maintBliSelect').value;
+            const par = document.getElementById('maintParSelect').value;
+            const input = document.getElementById('maintBli');
+            input.value = bli && par ? `${bli} - ${par}` : (bli ? `${bli} - ` : par);
+            checkMaintBliChange();
+        }
+
+        function checkMaintBliChange() {
+            const p = currentMaintPortObj();
+            const val = document.getElementById('maintBli').value.trim();
+            const box = document.getElementById('maintBliUpdateBox');
+            const differs = p && val && val.toLowerCase() !== (p.bli || '').trim().toLowerCase();
+            box.classList.toggle('hidden', !differs);
+            box.classList.toggle('flex', !!differs);
+            if (differs) document.getElementById('maintBliOld').textContent = p.bli || 'sem bloco';
+        }
+
+        function suggestPortAction() {
+            const status = document.getElementById('maintStatus').value;
+            const central = document.getElementById('maintCentral').value;
+            const portVal = parseInt(document.getElementById('maintPort').value, 10);
+            const action = document.getElementById('maintPortAction');
+            if (central === 'GERAL' || !portVal) { action.value = 'none'; return; }
+            const p = pabxData[central].find(x => x.port === portVal);
+            if (status === 'done') {
+                action.value = p.status === 'maintenance' ? (p.extension ? 'occupied' : 'free') : 'none';
+            } else {
+                action.value = p.status === 'maintenance' ? 'none' : 'maintenance';
+            }
+        }
+
+        function onMaintStatusChange(silent) {
+            const status = document.getElementById('maintStatus').value;
+            const closed = document.getElementById('maintClosedAt');
+            if (status === 'done' && !closed.value && silent !== true) closed.value = nowLocal();
+            if (status !== 'done' && silent !== true) closed.value = '';
+            suggestPortAction();
+        }
+
+        function saveMaint(event) {
+            event.preventDefault();
+            const id = document.getElementById('maintId').value;
+            const central = document.getElementById('maintCentral').value;
+            const port = central === 'GERAL' ? null : (parseInt(document.getElementById('maintPort').value, 10) || null);
+            const status = document.getElementById('maintStatus').value;
+            const problem = document.getElementById('maintProblem').value.trim();
+            const service = document.getElementById('maintService').value.trim();
+            const technician = document.getElementById('maintTechnician').value.trim();
+            const openedAt = document.getElementById('maintOpenedAt').value || nowLocal();
+            let closedAt = document.getElementById('maintClosedAt').value;
+            const portAction = document.getElementById('maintPortAction').value;
+
+            if (!technician) { showToast('Informe o técnico responsável.', 'error'); document.getElementById('maintTechnician').focus(); return; }
+            if (status === 'done') {
+                if (!closedAt) closedAt = nowLocal();
+                if (new Date(closedAt) < new Date(openedAt)) { showToast('A conclusão não pode ser anterior à abertura.', 'error'); return; }
+            } else {
+                closedAt = '';
+            }
+
+            const portObj = port ? pabxData[central].find(p => p.port === port) : null;
+            const bli = document.getElementById('maintBli').value.trim().replace(/\s*-\s*$/, '');
+
+            // Atualiza o bloco/par cadastrado na porta, se o técnico pediu
+            if (portObj && bli && bli.toLowerCase() !== (portObj.bli || '').toLowerCase() && document.getElementById('maintBliUpdatePort').checked) {
+                portObj.bli = bli;
+                portObj.updatedAt = new Date().toISOString();
+                saveDataToStorage();
+            }
+
+            // Aplica alteração de status na porta
+            if (portObj && portAction !== 'none') {
+                if (portAction === 'occupied' && !portObj.extension) {
+                    showToast('Esta porta não tem ramal cadastrado. Escolha "Livre" ou cadastre o ramal.', 'error');
+                    return;
+                }
+                if (portAction === 'free') {
+                    Object.assign(portObj, { status: 'free', extension: '', sector: '', user: '', deviceType: 'Analógico' });
+                } else {
+                    portObj.status = portAction;
+                }
+                portObj.updatedAt = new Date().toISOString();
+                saveDataToStorage();
+            }
+
+            const existing = id ? maintLog.find(m => m.id === id) : null;
+            const record = {
+                id: existing ? existing.id : ('m' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)),
+                os: existing ? existing.os : document.getElementById('maintOsLabel').textContent,
+                central, port,
+                extension: existing && existing.port === port && existing.central === central && existing.extension ? existing.extension : (portObj ? portObj.extension : ''),
+                sector: existing && existing.port === port && existing.central === central && existing.sector ? existing.sector : (portObj ? portObj.sector : ''),
+                type: document.getElementById('maintType').value,
+                priority: document.getElementById('maintPriority').value,
+                status, problem, service,
+                actions: getSelectedActions(),
+                bli,
+                materials: document.getElementById('maintMaterials').value.trim(),
+                technician,
+                requester: document.getElementById('maintRequester').value.trim(),
+                openedAt, closedAt,
+                createdAt: existing ? existing.createdAt : new Date().toISOString(),
+                updatedAt: new Date().toISOString()
+            };
+
+            if (existing) maintLog[maintLog.indexOf(existing)] = record;
+            else maintLog.push(record);
+
+            safeSet(TECH_KEY, technician);
+            saveMaintToStorage();
+            renderCurrentView();
+            closeMaintModal();
+            showToast(`${record.os} ${existing ? 'atualizada' : 'registrada'} com sucesso!`);
+        }
+
+        function completeMaint(id) {
+            openMaintModal(id, { override: { status: 'done' } });
+        }
+
+        function deleteMaint(id) {
+            const rec = maintLog.find(m => m.id === id);
+            if (!rec) return;
+            openConfirmModal('Excluir registro de manutenção?', `A ${rec.os} será removida permanentemente do histórico. O status da porta não será alterado.`, () => {
+                maintLog = maintLog.filter(m => m.id !== id);
+                saveMaintToStorage();
+                renderCurrentView();
+                closeMaintModal();
+                showToast(`${rec.os} excluída.`);
+            });
+        }
+
+        function deleteMaintFromModal() {
+            const id = document.getElementById('maintId').value;
+            if (id) deleteMaint(id);
+        }
+
+        function maintFromPortModal() {
+            const central = document.getElementById('editCentral').value;
+            const port = parseInt(document.getElementById('editPortNum').value, 10);
+            closeModal();
+            openMaintModal(null, { central, port });
+        }
+
+        function renderPortHistory(central, port) {
+            const box = document.getElementById('portHistory');
+            const list = maintLog
+                .filter(m => m.central === central && m.port === port)
+                .sort((a, b) => String(b.openedAt).localeCompare(String(a.openedAt)));
+            if (!list.length) {
+                box.innerHTML = '<p class="text-slate-400 italic text-center py-2">Nenhuma manutenção registrada para esta porta.</p>';
+                return;
+            }
+            box.innerHTML = list.map(m => {
+                const st = MAINT_STATUS[m.status] || MAINT_STATUS.open;
+                return `
+                    <button type="button" onclick="closeModal(); openMaintModal('${m.id}')" class="w-full text-left p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-amber-400 transition">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-mono font-bold text-slate-800 dark:text-slate-100">${escapeHtml(m.os)}</span>
+                            <span class="px-1.5 py-0.5 rounded text-[10px] font-bold border ${st.badge}">${st.label}</span>
+                        </div>
+                        <p class="text-slate-500 dark:text-slate-400 mt-0.5">${fmtDate(m.openedAt)} • ${escapeHtml(m.type)} • ${escapeHtml(m.technician)}</p>
+                        <p class="text-slate-700 dark:text-slate-300 truncate">${escapeHtml(m.service || m.problem)}</p>
+                    </button>`;
+            }).join('');
+        }
+
+        // ==================== MODAL DA PORTA ====================
+        function openPortModal(central, portNum) {
+            const portObj = pabxData[central].find(p => p.port === portNum);
+            if (!portObj) return;
+
+            const pf = String(portNum).padStart(2, '0');
+            const centralNum = central === 'C1' ? '01' : '02';
+
+            document.getElementById('editCentral').value = central;
+            document.getElementById('editPortNum').value = portNum;
+            document.getElementById('modalBadge').textContent = `C${centralNum} • P${pf}`;
+            document.getElementById('modalTitle').textContent = `Configurar Porta ${pf}`;
+            document.getElementById('modalSubtitle').textContent = `Central Telefônica ${centralNum}`;
+
+            const statusToSelect = portObj.status === 'free' ? 'occupied' : portObj.status;
+            const radio = document.querySelector(`input[name="portStatus"][value="${statusToSelect}"]`);
+            if (radio) radio.checked = true;
+
+            document.getElementById('inputExtension').value = portObj.extension || '';
+            document.getElementById('inputDeviceType').value = portObj.deviceType || 'Analógico';
+            document.getElementById('inputSector').value = portObj.sector || '';
+            document.getElementById('inputUser').value = portObj.user || '';
+            document.getElementById('inputBli').value = portObj.bli || '';
+            document.getElementById('inputNotes').value = portObj.notes || '';
+
+            const match = (portObj.bli || '').match(/(?:Bloco|BLI)\s*(\d+)\s*-\s*Par\s*(\d+)/i);
+            document.getElementById('quickBliSelect').value = match ? `Bloco ${match[1].padStart(2, '0')}` : '';
+            document.getElementById('quickParSelect').value = match ? `Par ${match[2].padStart(2, '0')}` : '';
+
+            document.getElementById('portUpdatedAt').textContent = portObj.updatedAt ? `Última alteração: ${fmtDate(portObj.updatedAt)}` : '';
+            document.getElementById('duplicateWarning').classList.add('hidden');
+            renderPortHistory(central, portNum);
+            handleStatusChange();
+
+            document.getElementById('inputExtension').oninput = checkDuplicateExtension;
+
+            const modal = document.getElementById('portModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => document.getElementById('inputExtension').focus(), 100);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('portModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handleStatusChange() {
+            const status = document.querySelector('input[name="portStatus"]:checked').value;
+            document.getElementById('reqRamal').classList.toggle('hidden', status !== 'occupied');
+            document.getElementById('maintHint').classList.toggle('hidden', status !== 'maintenance');
+        }
+
+        function checkDuplicateExtension() {
+            const ext = document.getElementById('inputExtension').value.trim();
+            const currentCentral = document.getElementById('editCentral').value;
+            const currentPort = parseInt(document.getElementById('editPortNum').value, 10);
+            const warningEl = document.getElementById('duplicateWarning');
+            if (!ext) { warningEl.classList.add('hidden'); return; }
+
+            const duplicate = [...pabxData.C1, ...pabxData.C2].find(p =>
+                (p.extension || '').trim().toLowerCase() === ext.toLowerCase() &&
+                !(p.central === currentCentral && p.port === currentPort)
+            );
+            if (duplicate) {
+                const cName = duplicate.central === 'C1' ? 'Central 01' : 'Central 02';
+                document.getElementById('duplicateWarningText').textContent =
+                    `Atenção: O ramal "${ext}" já está cadastrado na ${cName} - Porta ${String(duplicate.port).padStart(2, '0')} (${duplicate.sector || 'Sem setor'}).`;
+                warningEl.classList.remove('hidden');
+            } else {
+                warningEl.classList.add('hidden');
+            }
+        }
+
+        function savePortData(event) {
+            event.preventDefault();
+            const central = document.getElementById('editCentral').value;
+            const portNum = parseInt(document.getElementById('editPortNum').value, 10);
+            const status = document.querySelector('input[name="portStatus"]:checked').value;
+            const extension = document.getElementById('inputExtension').value.trim();
+            const deviceType = document.getElementById('inputDeviceType').value;
+            const sector = document.getElementById('inputSector').value.trim();
+            const user = document.getElementById('inputUser').value.trim();
+            const bli = document.getElementById('inputBli').value.trim();
+            const notes = document.getElementById('inputNotes').value.trim();
+
+            if (status === 'occupied' && !extension) {
+                showToast('Informe o número do ramal para uma porta ocupada!', 'error');
+                document.getElementById('inputExtension').focus();
+                return;
+            }
+
+            const index = pabxData[central].findIndex(p => p.port === portNum);
+            if (index !== -1) {
+                pabxData[central][index] = status === 'free'
+                    ? { central, port: portNum, status: 'free', extension: '', bli, sector: '', user: '', deviceType: 'Analógico', notes, updatedAt: new Date().toISOString() }
+                    : { central, port: portNum, status, extension, bli, sector, user, deviceType, notes, updatedAt: new Date().toISOString() };
+            }
+
+            saveDataToStorage();
+            renderCurrentView();
+            closeModal();
+            showToast(`Porta ${String(portNum).padStart(2, '0')} (${central === 'C1' ? 'Central 01' : 'Central 02'}) salva!`);
+        }
+
+        function clearCurrentPort() {
+            const central = document.getElementById('editCentral').value;
+            const portNum = parseInt(document.getElementById('editPortNum').value, 10);
+            const index = pabxData[central].findIndex(p => p.port === portNum);
+            if (index !== -1) {
+                pabxData[central][index] = { central, port: portNum, status: 'free', extension: '', bli: '', sector: '', user: '', deviceType: 'Analógico', notes: '', updatedAt: new Date().toISOString() };
+            }
+            saveDataToStorage();
+            renderCurrentView();
+            closeModal();
+            showToast(`Porta ${String(portNum).padStart(2, '0')} liberada e limpa!`);
+        }
+
+        // ==================== BACKUP / EXPORTAÇÃO ====================
+        function exportJSON() {
+            const payload = { version: 2, exportedAt: new Date().toISOString(), C1: pabxData.C1, C2: pabxData.C2, maintenance: maintLog };
+            downloadFile(JSON.stringify(payload, null, 2), 'application/json', `backup_central_ordem_terceira_${todayStr()}.json`);
+            showToast('Backup completo (ramais + manutenções) baixado!');
+        }
+
+        function importJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    if (imported && Array.isArray(imported.C1) && imported.C1.length === 32 && Array.isArray(imported.C2) && imported.C2.length === 32) {
+                        pabxData = { C1: normalizePorts(imported.C1), C2: normalizePorts(imported.C2) };
+                        if (Array.isArray(imported.maintenance)) maintLog = imported.maintenance;
+                        saveDataToStorage();
+                        saveMaintToStorage();
+                        renderCurrentView();
+                        showToast(Array.isArray(imported.maintenance) ? 'Backup restaurado (ramais + manutenções)!' : 'Backup de ramais restaurado!');
+                    } else {
+                        showToast('Arquivo JSON inválido ou incompatível!', 'error');
+                    }
+                } catch (err) {
+                    showToast('Erro ao processar o arquivo JSON!', 'error');
+                }
+                event.target.value = '';
+            };
+            reader.readAsText(file);
+        }
+
+        function exportCSV() {
+            if (currentTab === 'MAINT') return exportMaintCSV();
+            const headers = ['Central', 'Porta', 'Status', 'Ramal', 'Bloco', 'Setor', 'Usuario_Responsavel', 'Tipo_Aparelho', 'Observacoes_Tecnicas', 'Ultima_Alteracao'];
+            const statusMap = { free: 'Livre', occupied: 'Ocupada', maintenance: 'Manutencao' };
+            const rows = [...pabxData.C1, ...pabxData.C2].map(p => [
+                p.central === 'C1' ? 'Central 01' : 'Central 02',
+                `Porta ${String(p.port).padStart(2, '0')}`,
+                statusMap[p.status] || p.status,
+                p.extension, p.bli, p.sector, p.user, p.deviceType, p.notes,
+                p.updatedAt ? fmtDate(p.updatedAt) : ''
+            ].map(csvCell));
+            const csv = '\uFEFF' + [headers.join(';'), ...rows.map(r => r.join(';'))].join('\n');
+            downloadFile(csv, 'text/csv;charset=utf-8;', `mapa_ramais_ordem_terceira_${todayStr()}.csv`);
+            showToast('Planilha CSV (Excel) exportada!');
+        }
+
+        function exportMaintCSV() {
+            const headers = ['OS', 'Situacao', 'Prioridade', 'Tipo', 'Local', 'Ramal', 'Bloco_Par', 'Setor', 'Opcoes_Solucao', 'Problema_Diagnostico', 'Servico_Executado', 'Materiais', 'Tecnico', 'Solicitante', 'Abertura', 'Conclusao', 'Duracao'];
+            const rows = getFilteredMaint().map(m => [
+                m.os, MAINT_STATUS[m.status]?.label, MAINT_PRIORITY[m.priority]?.label, m.type, locationText(m),
+                m.extension, m.bli || '', m.sector, actionsText(m), m.problem, m.service, m.materials, m.technician, m.requester,
+                fmtDate(m.openedAt), m.closedAt ? fmtDate(m.closedAt) : '',
+                m.closedAt ? formatDuration(new Date(m.closedAt) - new Date(m.openedAt)) : ''
+            ].map(csvCell));
+            const csv = '\uFEFF' + [headers.join(';'), ...rows.map(r => r.join(';'))].join('\n');
+            downloadFile(csv, 'text/csv;charset=utf-8;', `historico_manutencao_ordem_terceira_${todayStr()}.csv`);
+            showToast('Histórico de manutenção exportado!');
+        }
+
+        // ==================== IMPRESSÃO ====================
+        function prepareAndPrint() {
+            document.getElementById('printDateText').textContent = `Emitido em ${new Date().toLocaleString('pt-BR')}`;
+            if (currentTab === 'MAINT') return printMaintReport();
+
+            const occ = [...pabxData.C1, ...pabxData.C2].filter(p => p.status === 'occupied').length;
+            document.getElementById('printSubtitle').textContent = 'Mapeamento Oficial de Ramais PABX • Portas, Blocos, Setores e Observações';
+            document.getElementById('printSummaryText').textContent = `Ocupação Geral: ${occ} / 64 portas`;
+
+            const buildCentralTable = (title, accentColor, bgTint, ports) => {
+                const rowsHtml = ports.map(p => {
+                    let statusBadge = pill('Livre', '#dcfce7', '#166534');
+                    let ramalColor = '#94a3b8', rowBg = '';
+                    if (p.status === 'occupied') { statusBadge = pill('Ocupada', '#dbeafe', '#1e40af'); ramalColor = '#1d4ed8'; rowBg = 'background-color:#eff6ff;'; }
+                    else if (p.status === 'maintenance') { statusBadge = pill('Manutenção', '#fef3c7', '#b45309'); ramalColor = '#b45309'; rowBg = 'background-color:#fffbeb;'; }
+                    const blocoHtml = p.bli
+                        ? `<span style="display:inline-block; padding:1px 6px; border-radius:4px; font-family:monospace; font-weight:700; font-size:8.2pt; background:#f3e8ff; color:#6b21a8; border:1px solid #d8b4fe;">${escapeHtml(p.bli)}</span>`
+                        : '<span style="color:#94a3b8;">-</span>';
+                    return `
+                        <tr style="${rowBg}">
+                            <td style="font-family: monospace; font-weight: bold; color: #0f172a;">Porta ${String(p.port).padStart(2, '0')}</td>
+                            <td>${statusBadge}</td>
+                            <td style="font-family: monospace; font-weight: 800; font-size: 9.5pt; color: ${ramalColor};">${escapeHtml(p.extension) || '-'}</td>
+                            <td>${blocoHtml}</td>
+                            <td style="font-weight: 600; color: #1e293b;">${escapeHtml(p.sector) || '-'}</td>
+                            <td style="color: #334155;">${escapeHtml(p.user) || '-'}</td>
+                            <td style="color: #475569;">${p.status !== 'free' ? escapeHtml(p.deviceType) : '-'}</td>
+                            <td style="color: #475569;">${escapeHtml(p.notes) || '-'}</td>
+                        </tr>`;
+                }).join('');
+                const th = (label, w) => `<th style="width:${w}; background-color:${accentColor} !important;">${label}</th>`;
+                return `
+                    <div style="border-left: 5px solid ${accentColor}; background: ${bgTint}; padding: 6px 10px; margin: 10px 0 8px 0; border-radius: 0 6px 6px 0;">
+                        <h2 style="font-size: 11.5pt; font-weight: 800; color: ${accentColor}; margin: 0;">${title}</h2>
+                    </div>
+                    <table class="print-table">
+                        <thead><tr>${th('Porta', '9%')}${th('Status', '11%')}${th('Ramal', '9%')}${th('Bloco', '15%')}${th('Setor', '16%')}${th('Responsável', '14%')}${th('Aparelho', '11%')}${th('Observações', '15%')}</tr></thead>
+                        <tbody>${rowsHtml}</tbody>
+                    </table>`;
+            };
+
+            document.getElementById('printTablesContainer').innerHTML =
+                buildCentralTable('CENTRAL TELEFÔNICA 01 (Portas 01 a 32)', '#003b95', '#eff6ff', pabxData.C1) +
+                '<div class="page-break"></div>' +
+                buildCentralTable('CENTRAL TELEFÔNICA 02 (Portas 01 a 32)', '#3730a3', '#eef2ff', pabxData.C2) +
+                signatureBlock();
+            window.print();
+        }
+
+        function printMaintReport() {
+            const list = getFilteredMaint();
+            if (!list.length) { showToast('Não há registros para imprimir com os filtros atuais.', 'error'); return; }
+            const openC = list.filter(m => m.status !== 'done').length;
+            document.getElementById('printSubtitle').textContent = 'Relatório de Manutenção da Telefonia • Ordens de Serviço';
+            document.getElementById('printSummaryText').textContent = `${list.length} registro(s) • ${openC} em aberto`;
+
+            const rows = list.map(m => {
+                const st = MAINT_STATUS[m.status] || MAINT_STATUS.open;
+                return `
+                    <tr>
+                        <td style="font-family:monospace; font-weight:700;">${escapeHtml(m.os)}<br>${pill(st.label, st.print[0], st.print[1])}</td>
+                        <td>${fmtDate(m.openedAt)}${m.closedAt ? `<br><span style="color:#166534;">${fmtDate(m.closedAt)}</span>` : ''}</td>
+                        <td><b>${escapeHtml(locationText(m))}</b>${m.extension ? `<br>Ramal ${escapeHtml(m.extension)}` : ''}${m.bli ? `<br><span style="font-family:monospace; color:#6b21a8; font-weight:700;">${escapeHtml(m.bli)}</span>` : ''}${m.sector ? `<br>${escapeHtml(m.sector)}` : ''}</td>
+                        <td>${escapeHtml(m.type)}<br><span style="color:#64748b;">${MAINT_PRIORITY[m.priority]?.label || ''}</span></td>
+                        <td>${(m.actions || []).length ? `<b>${escapeHtml(actionsText(m))}</b><br>` : ''}<span style="white-space:pre-line;">${escapeHtml(m.problem)}</span></td>
+                        <td style="white-space:pre-line;">${escapeHtml(m.service) || '-'}${m.materials ? `<br><span style="color:#64748b;">Materiais: ${escapeHtml(m.materials)}</span>` : ''}</td>
+                        <td>${escapeHtml(m.technician)}${m.requester ? `<br><span style="color:#64748b;">Solic.: ${escapeHtml(m.requester)}</span>` : ''}</td>
+                    </tr>`;
+            }).join('');
+
+            document.getElementById('printTablesContainer').innerHTML = `
+                <table class="print-table">
+                    <thead><tr>
+                        <th style="width:11%;">OS</th><th style="width:11%;">Abertura / Conclusão</th><th style="width:14%;">Local</th>
+                        <th style="width:11%;">Tipo</th><th style="width:19%;">Problema / Diagnóstico</th><th style="width:22%;">Serviço Executado</th><th style="width:12%;">Técnico</th>
+                    </tr></thead>
+                    <tbody>${rows}</tbody>
+                </table>` + signatureBlock();
+            window.print();
+        }
+
+        // ==================== IMPRESSÃO DE OS INDIVIDUAL ====================
+        function printOS(id) {
+            const m = maintLog.find(x => x.id === id);
+            if (!m) { showToast('Salve a OS antes de imprimir.', 'error'); return; }
+            const st = MAINT_STATUS[m.status] || MAINT_STATUS.open;
+            const pr = MAINT_PRIORITY[m.priority] || MAINT_PRIORITY.normal;
+            const portObj = m.port && m.central !== 'GERAL' ? pabxData[m.central].find(p => p.port === m.port) : null;
+            const duration = m.closedAt ? formatDuration(new Date(m.closedAt) - new Date(m.openedAt)) : '';
+
+            document.getElementById('printSubtitle').textContent = 'Ordem de Serviço • Manutenção de Telefonia';
+            document.getElementById('printSummaryText').textContent = m.os;
+            document.getElementById('printDateText').textContent = `Emitido em ${new Date().toLocaleString('pt-BR')}`;
+
+            const box = 'border:1px solid #cbd5e1; border-radius:8px; margin-bottom:12px; overflow:hidden; page-break-inside:avoid;';
+            const head = t => `<div style="background:#003b95; color:#fff; font-size:8.5pt; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; padding:5px 10px;">${t}</div>`;
+            const cell = (label, value, w = '25%') => `
+                <td style="width:${w}; border:1px solid #e2e8f0; padding:6px 9px; vertical-align:top;">
+                    <div style="font-size:7.5pt; font-weight:700; text-transform:uppercase; color:#64748b; letter-spacing:0.03em;">${label}</div>
+                    <div style="font-size:10pt; color:#0f172a; margin-top:2px;">${value || '-'}</div>
+                </td>`;
+            const textBox = (title, text, minH) => `
+                <div style="${box}">${head(title)}
+                    <div style="padding:9px 11px; min-height:${minH}; font-size:10pt; color:#0f172a; white-space:pre-line; line-height:1.45;">${escapeHtml(text) || '&nbsp;'}</div>
+                </div>`;
+            const tbl = rows => `<table style="width:100%; border-collapse:collapse;">${rows}</table>`;
+
+            document.getElementById('printTablesContainer').innerHTML = `
+                <div style="${box}">${head('Identificação')}
+                    ${tbl(`<tr>
+                        ${cell('Número da OS', `<b style="font-family:monospace; font-size:11pt;">${escapeHtml(m.os)}</b>`)}
+                        ${cell('Situação', pill(st.label, st.print[0], st.print[1]))}
+                        ${cell('Prioridade', pr.label)}
+                        ${cell('Tipo de Serviço', escapeHtml(m.type))}
+                    </tr>`)}
+                </div>
+
+                <div style="${box}">${head('Local do Serviço')}
+                    ${tbl(`<tr>
+                        ${cell('Central / Porta', `<b>${escapeHtml(locationText(m))}</b>`)}
+                        ${cell('Ramal', `<span style="font-family:monospace; font-weight:700;">${escapeHtml(m.extension || portObj?.extension)}</span>`)}
+                        ${cell('Setor', escapeHtml(m.sector || portObj?.sector))}
+                        ${cell('Bloco / Par', (m.bli || portObj?.bli) ? `<span style="display:inline-block; padding:1px 7px; border-radius:4px; font-family:monospace; font-weight:700; background:#f3e8ff; color:#6b21a8; border:1px solid #d8b4fe;">${escapeHtml(m.bli || portObj?.bli)}</span>` : '-')}
+                    </tr><tr>
+                        ${cell('Usuário', escapeHtml(portObj?.user))}
+                        ${cell('Aparelho', escapeHtml(portObj && portObj.status !== 'free' ? portObj.deviceType : ''))}
+                        <td colspan="2" style="border:1px solid #e2e8f0; padding:6px 9px; vertical-align:top;">
+                            <div style="font-size:7.5pt; font-weight:700; text-transform:uppercase; color:#64748b;">Observações técnicas da porta</div>
+                            <div style="font-size:10pt; color:#0f172a; margin-top:2px;">${escapeHtml(portObj?.notes) || '-'}</div>
+                        </td>
+                    </tr>`)}
+                </div>
+
+                <div style="${box}">${head('Opções de Solução')}
+                    <div style="padding:9px 11px; display:flex; flex-wrap:wrap; gap:8px 20px; font-size:9.5pt; color:#0f172a;">
+                        ${MAINT_ACTIONS.map(([a]) => `<span>${(m.actions || []).includes(a) ? '☒' : '☐'} ${a}</span>`).join('')}
+                    </div>
+                </div>
+
+                ${textBox('Problema Relatado / Diagnóstico', m.problem, '60px')}
+                ${textBox('Serviço Executado', m.service, '90px')}
+                ${textBox('Materiais / Peças Utilizados', m.materials, '28px')}
+
+                <div style="${box}">${head('Responsáveis e Prazos')}
+                    ${tbl(`<tr>
+                        ${cell('Técnico Responsável', escapeHtml(m.technician))}
+                        ${cell('Solicitante', escapeHtml(m.requester))}
+                        ${cell('Abertura', fmtDate(m.openedAt))}
+                        ${cell('Conclusão', m.closedAt ? `${fmtDate(m.closedAt)}${duration ? `<br><span style="font-size:8.5pt; color:#64748b;">Duração: ${duration}</span>` : ''}` : 'Em aberto')}
+                    </tr>`)}
+                </div>
+
+                <div style="display:flex; gap:24px; margin-top:48px; page-break-inside:avoid;">
+                    ${['Técnico Responsável', 'Solicitante / Setor', 'Coordenação de TI'].map(l => `
+                        <div style="flex:1; text-align:center;">
+                            <div style="border-top:1px solid #334155; margin:0 8px; padding-top:4px; font-size:8.5pt; color:#334155;">${l}</div>
+                            <div style="font-size:7.5pt; color:#94a3b8; margin-top:10px;">Data: ____/____/________</div>
+                        </div>`).join('')}
+                </div>`;
+            window.print();
+        }
+
+        function pill(label, bg, color) {
+            return `<span style="display:inline-block; padding:2px 7px; border-radius:999px; font-size:7.8pt; font-weight:700; background:${bg}; color:${color}; border:1px solid ${color}33;">${label}</span>`;
+        }
+
+        function signatureBlock() {
+            const line = label => `<div style="flex:1; text-align:center;"><div style="border-top:1px solid #334155; margin:0 16px; padding-top:4px; font-size:8.5pt; color:#334155;">${label}</div></div>`;
+            return `<div style="display:flex; gap:24px; margin-top:42px; page-break-inside:avoid;">${line('Responsável Técnico')}${line('Coordenação de TI')}</div>`;
+        }
+
+        // ==================== DEMONSTRAÇÃO E RESET ====================
+        function loadDemoData() {
+            openConfirmModal(
+                'Preencher Dados de Exemplo?',
+                'Isso substituirá os dados atuais por ramais e manutenções fictícios para demonstração. Deseja continuar?',
+                () => {
+                    const demoC1 = [
+                        { port: 1, status: 'occupied', extension: '2001', bli: 'Bloco 01 - Par 01', sector: 'Recepção Principal', user: 'Atendimento 01', deviceType: 'Digital / KS', notes: 'PP-01 Porta 01' },
+                        { port: 2, status: 'occupied', extension: '2002', bli: 'Bloco 01 - Par 02', sector: 'Recepção Principal', user: 'Atendimento 02', deviceType: 'Analógico', notes: 'PP-01 Porta 02' },
+                        { port: 3, status: 'occupied', extension: '2010', bli: 'Bloco 02 - Par 05', sector: 'Tecnologia da Informação (TI)', user: 'Suporte Técnico', deviceType: 'Telefone IP', notes: 'Rack TI - Switch PoE P05' },
+                        { port: 4, status: 'occupied', extension: '2015', bli: 'Bloco 03 - Par 08', sector: 'Diretoria', user: 'Dr. Carlos Mendes', deviceType: 'Digital / KS', notes: 'PP-01 Porta 04 | Sala 201' },
+                        { port: 5, status: 'occupied', extension: '2020', bli: 'Bloco 04 - Par 10', sector: 'Administração', user: 'Mariana Silva', deviceType: 'Analógico', notes: 'PP-01 Porta 05' },
+                        { port: 6, status: 'maintenance', extension: '2025', bli: 'Bloco 05 - Par 03', sector: 'Financeiro', user: 'Setor Contas', deviceType: 'Analógico', notes: 'Par rompido no Bloco - verificar' },
+                        { port: 7, status: 'occupied', extension: '2030', bli: 'Bloco 06 - Par 07', sector: 'Recursos Humanos (RH)', user: 'Fernanda Costa', deviceType: 'Analógico', notes: 'PP-01 Porta 07' }
+                    ];
+                    const demoC2 = [
+                        { port: 1, status: 'maintenance', extension: '3001', bli: 'Bloco 08 - Par 01', sector: 'Enfermagem', user: 'Posto Enfermagem 01', deviceType: 'Sem Fio (DECT)', notes: 'PP-02 Porta 01 | Ala Norte' },
+                        { port: 2, status: 'occupied', extension: '3002', bli: 'Bloco 09 - Par 04', sector: 'Ambulatório', user: 'Triagem', deviceType: 'Analógico', notes: 'PP-02 Porta 02' },
+                        { port: 3, status: 'occupied', extension: '3010', bli: 'Bloco 11 - Par 06', sector: 'Portaria / Segurança', user: 'Guarita Principal', deviceType: 'Interface / ATA', notes: 'Cabo blindado externo' },
+                        { port: 4, status: 'occupied', extension: '3015', bli: 'Bloco 13 - Par 10', sector: 'Almoxarifado', user: 'João Pereira', deviceType: 'Analógico', notes: 'PP-02 Porta 04 | Galpão' }
+                    ];
+
+                    pabxData.C1 = createEmptyCentral('C1');
+                    pabxData.C2 = createEmptyCentral('C2');
+                    demoC1.forEach(item => { pabxData.C1[item.port - 1] = { ...pabxData.C1[item.port - 1], ...item }; });
+                    demoC2.forEach(item => { pabxData.C2[item.port - 1] = { ...pabxData.C2[item.port - 1], ...item }; });
+
+                    const daysAgo = (d, h = 9) => { const dt = new Date(); dt.setDate(dt.getDate() - d); dt.setHours(h, 0, 0, 0); return toLocalInput(dt); };
+                    const y = new Date().getFullYear();
+                    maintLog = [
+                        { id: 'demo1', actions: ['Troca de aparelho', 'Reconfiguração de ramal'], os: `OS-${y}-0001`, central: 'C1', port: 3, extension: '2010',  bli: 'Bloco 02 - Par 05', sector: 'Tecnologia da Informação (TI)', type: 'Troca de aparelho', priority: 'normal', status: 'done',
+                          problem: 'Display do aparelho IP apagado e sem registro no servidor.', service: 'Substituído aparelho IP por unidade reserva, reconfigurado ramal 2010 e testado chamadas internas e externas.',
+                          materials: '1 telefone IP (reserva)', technician: 'Técnico de Telefonia', requester: 'Suporte TI', openedAt: daysAgo(6, 8), closedAt: daysAgo(6, 10), createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() },
+                        { id: 'demo2', actions: ['Substituição de cabo'], os: `OS-${y}-0002`, central: 'C1', port: 6, extension: '2025', bli: 'Bloco 05 - Par 03', sector: 'Financeiro', type: 'Reparo de cabeamento / Par', priority: 'high', status: 'open',
+                          problem: 'Ramal 2025 mudo. Teste no Bloco 05 indicou par 03 rompido.', service: '', materials: '', technician: 'Técnico de Telefonia', requester: 'Setor Financeiro',
+                          openedAt: daysAgo(1, 14), closedAt: '', createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() },
+                        { id: 'demo3', os: `OS-${y}-0003`, central: 'C2', port: 1, extension: '3001', bli: 'Bloco 08 - Par 01', sector: 'Enfermagem', type: 'Corretiva', priority: 'urgent', status: 'progress',
+                          problem: 'Aparelho DECT do posto de enfermagem não segura carga.', service: 'Bateria substituída; aguardando teste de autonomia por 24h.', materials: '1 bateria DECT',
+                          technician: 'Técnico de Telefonia', requester: 'Enfermagem Ala Norte', openedAt: daysAgo(0, 7), closedAt: '', createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() }
+                    ];
+
+                    saveDataToStorage();
+                    saveMaintToStorage();
+                    renderCurrentView();
+                    showToast('Dados de exemplo carregados com sucesso!');
+                }
+            );
+        }
+
+        function confirmResetAll() {
+            openConfirmModal(
+                'Zerar Todas as Centrais?',
+                'Atenção: todos os ramais das Centrais 01 e 02 e todo o histórico de manutenção serão apagados permanentemente. Faça um backup antes.',
+                () => {
+                    pabxData = { C1: createEmptyCentral('C1'), C2: createEmptyCentral('C2') };
+                    maintLog = [];
+                    saveDataToStorage();
+                    saveMaintToStorage();
+                    renderCurrentView();
+                    showToast('Centrais e histórico de manutenção zerados.');
+                }
+            );
+        }
+
+        // ==================== UTILITÁRIOS ====================
+        function openConfirmModal(title, message, onConfirm) {
+            document.getElementById('confirmTitle').textContent = title;
+            document.getElementById('confirmMessage').textContent = message;
+            confirmCallback = onConfirm;
+            const modal = document.getElementById('confirmModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeConfirmModal() {
+            const modal = document.getElementById('confirmModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            confirmCallback = null;
+        }
+
+        document.getElementById('confirmActionBtn').addEventListener('click', () => {
+            const cb = confirmCallback;
+            closeConfirmModal();
+            if (cb) cb();
+        });
+
+        let toastTimeout;
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            document.getElementById('toastIcon').className = type === 'error'
+                ? 'fa-solid fa-circle-exclamation text-rose-400'
+                : 'fa-solid fa-circle-check text-emerald-400';
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 3200);
+        }
+
+        function emptyState(icon, title, text) {
+            return `
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-12 text-center border border-slate-200 dark:border-slate-800">
+                    <div class="w-16 h-16 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center mx-auto text-slate-400 mb-4"><i class="fa-solid ${icon} text-2xl"></i></div>
+                    <h3 class="text-base font-bold text-slate-800 dark:text-white">${title}</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">${text}</p>
+                </div>`;
+        }
+
+        function escapeHtml(text) {
+            if (text === null || text === undefined || text === '') return '';
+            const div = document.createElement('div');
+            div.textContent = String(text);
+            return div.innerHTML.replace(/"/g, '&quot;');
+        }
+
+        function locationText(m) {
+            if (m.central === 'GERAL') return 'Geral / Infraestrutura';
+            const c = m.central === 'C1' ? 'Central 01' : 'Central 02';
+            return m.port ? `${c} • Porta ${String(m.port).padStart(2, '0')}` : c;
+        }
+
+        function toLocalInput(d) {
+            const pad = n => String(n).padStart(2, '0');
+            return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+        }
+        function nowLocal() { return toLocalInput(new Date()); }
+        function todayStr() { return toLocalInput(new Date()).slice(0, 10); }
+
+        function fmtDate(s) {
+            if (!s) return '-';
+            const d = new Date(s);
+            if (isNaN(d)) return String(s);
+            return d.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+        }
+
+        function formatDuration(ms) {
+            if (isNaN(ms) || ms < 0) return '';
+            const mins = Math.round(ms / 60000);
+            if (mins < 60) return `${mins} min`;
+            const h = Math.floor(mins / 60);
+            if (h < 24) return `${h}h${mins % 60 ? ' ' + (mins % 60) + 'min' : ''}`;
+            const d = Math.floor(h / 24);
+            return `${d}d${h % 24 ? ' ' + (h % 24) + 'h' : ''}`;
+        }
+
+        function csvCell(v) {
+            return `"${String(v ?? '').replace(/"/g, '""').replace(/\r?\n/g, ' ')}"`;
+        }
+
+        function downloadFile(content, type, filename) {
+            const blob = new Blob([content], { type });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function safeGet(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+        function safeSet(key, val) { try { localStorage.setItem(key, val); return true; } catch (e) { return false; } }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (!document.getElementById('confirmModal').classList.contains('hidden')) return closeConfirmModal();
+                closeModal();
+                closeMaintModal();
+            }
+        });
+    </script>
+    <script>
+        // ==================== LOGIN ====================
+        const AUTH_KEY = 'hot_auth_v1';
+        function readAuth() { try { return JSON.parse(localStorage.getItem(AUTH_KEY)); } catch (e) { return null; } }
+
+        async function hashPassword(password, salt) {
+            const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveBits']);
+            const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: new TextEncoder().encode(salt), iterations: 200000 }, key, 256);
+            return Array.from(new Uint8Array(bits), b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        function initLogin() {
+            const setup = !readAuth();
+            const confirmField = document.getElementById('loginPass2');
+            document.getElementById('loginPass2Wrap').style.display = setup ? '' : 'none';
+            confirmField.required = setup;
+            document.getElementById('loginTitle').textContent = setup ? 'Criar seu acesso' : 'Acesso restrito';
+            document.getElementById('loginHint').textContent = setup ? 'Primeiro acesso: defina seu usuário e uma senha com pelo menos 8 caracteres.' : 'Gestão de Telefonia • Hospital da Ordem Terceira Belém';
+            document.getElementById('loginBtnText').textContent = setup ? 'Criar acesso' : 'Entrar';
+        }
+
+        function togglePass(button, id) {
+            const input = document.getElementById(id);
+            const show = input.type === 'password';
+            input.type = show ? 'text' : 'password';
+            button.classList.toggle('on', show);
+            button.setAttribute('aria-pressed', show);
+            button.setAttribute('aria-label', show ? 'Ocultar senha' : 'Mostrar senha');
+        }
+
+        function loginFail(message) {
+            document.getElementById('loginError').textContent = message;
+            const card = document.getElementById('loginCard');
+            card.style.animation = 'none';
+            card.classList.remove('shake');
+            void card.offsetWidth;
+            card.style.animation = '';
+            card.classList.add('shake');
+        }
+
+        let loginBusy = false;
+        async function submitLogin(event) {
+            event.preventDefault();
+            if (loginBusy) return;
+            const user = document.getElementById('loginUser').value.trim().toLowerCase();
+            const pass = document.getElementById('loginPass').value;
+            const button = document.getElementById('loginBtn');
+            const label = document.getElementById('loginBtnText');
+            const original = label.textContent;
+            const auth = readAuth();
+            document.getElementById('loginError').textContent = '';
+            if (!auth) {
+                if (pass.length < 8) return loginFail('A senha precisa ter pelo menos 8 caracteres.');
+                if (pass !== document.getElementById('loginPass2').value) return loginFail('As senhas não são iguais.');
+            }
+            loginBusy = true;
+            button.disabled = true;
+            button.classList.add('busy');
+            label.textContent = 'Verificando...';
+            const restore = () => { loginBusy = false; button.disabled = false; button.classList.remove('busy', 'ok'); label.textContent = original; };
+            try {
+                if (!auth) {
+                    const salt = Array.from(crypto.getRandomValues(new Uint8Array(16))).join('-');
+                    localStorage.setItem(AUTH_KEY, JSON.stringify({ user, salt, hash: await hashPassword(pass, salt) }));
+                } else if (user !== auth.user || await hashPassword(pass, auth.salt) !== auth.hash) {
+                    restore();
+                    return loginFail('Usuário ou senha incorretos.');
+                }
+                button.classList.remove('busy');
+                button.classList.add('ok');
+                label.textContent = '✓ Acesso liberado';
+                setTimeout(() => document.getElementById('loginCard').classList.add('leave'), 350);
+                setTimeout(() => {
+                    document.getElementById('loginForm').reset();
+                    document.body.classList.remove('locked');
+                    stopLoginEffects();
+                }, 800);
+            } catch (e) {
+                restore();
+                loginFail('Este navegador não permitiu o login. Use o Chrome ou o Edge atualizado.');
+            }
+        }
+
+        // Efeito de rede de conexões no fundo
+        let loginFrame = 0;
+        function stopLoginEffects() { cancelAnimationFrame(loginFrame); }
+        function startLoginEffects() {
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const canvas = document.getElementById('lgCanvas');
+            const ctx = canvas.getContext('2d');
+            let width, height, points;
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+                points = Array.from({ length: Math.min(110, Math.floor(width * height / 11000)) }, () => ({
+                    x: Math.random() * width, y: Math.random() * height,
+                    vx: (Math.random() - .5) * .9, vy: (Math.random() - .5) * .9
+                }));
+            }
+            const mouse = { x: -999, y: -999 };
+            document.getElementById('loginScreen').addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+            window.addEventListener('resize', resize);
+            const rand = (min, max) => min + Math.random() * (max - min);
+            const newIcon = anywhere => ({ x: rand(0, width), y: anywhere ? rand(0, height) : height + 30, size: rand(14, 30), speed: rand(.4, 1.2), phase: rand(0, 6), char: Math.random() < .7 ? '✆' : '☎' });
+            let icons = [], pulses = [], tick = 0;
+            function extras() {
+                tick++;
+                if (!icons.length) icons = Array.from({ length: 16 }, () => newIcon(true));
+                ctx.textAlign = 'center';
+                icons.forEach((c, i) => {
+                    c.y -= c.speed;
+                    if (c.y < -30) icons[i] = newIcon(false);
+                    ctx.font = `${c.size}px sans-serif`;
+                    ctx.fillStyle = 'rgba(191,219,254,.3)';
+                    ctx.fillText(c.char, c.x + Math.sin(tick / 40 + c.phase) * 14, c.y);
+                });
+                if (tick % 50 === 1) pulses.push({ x: rand(0, width), y: rand(0, height), r: 0 });
+                pulses = pulses.filter(w => w.r < 130);
+                pulses.forEach(w => {
+                    w.r += 1.2;
+                    [1, .6].forEach(k => {
+                        ctx.strokeStyle = `rgba(103,232,249,${.55 * (1 - w.r / 130)})`;
+                        ctx.beginPath(); ctx.arc(w.x, w.y, w.r * k, 0, Math.PI * 2); ctx.stroke();
+                    });
+                });
+            }
+            function line(a, b, max) {
+                const d = Math.hypot(a.x - b.x, a.y - b.y);
+                if (d > max) return;
+                ctx.strokeStyle = `rgba(147,197,253,${.3 * (1 - d / max)})`;
+                ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+            }
+            function draw() {
+                ctx.clearRect(0, 0, width, height);
+                points.forEach((p, i) => {
+                    p.x += p.vx; p.y += p.vy;
+                    if (p.x < 0 || p.x > width) p.vx *= -1;
+                    if (p.y < 0 || p.y > height) p.vy *= -1;
+                    ctx.fillStyle = 'rgba(191,219,254,.7)';
+                    ctx.beginPath(); ctx.arc(p.x, p.y, 1.6, 0, Math.PI * 2); ctx.fill();
+                    for (let j = i + 1; j < points.length; j++) line(p, points[j], 120);
+                    line(p, mouse, 170);
+                });
+                extras();
+                loginFrame = requestAnimationFrame(draw);
+            }
+            resize();
+            draw();
+        }
+
+        ['keydown', 'keyup'].forEach(type => document.getElementById('loginForm').addEventListener(type, e => {
+            if (e.getModifierState) document.getElementById('loginCaps').hidden = !e.getModifierState('CapsLock');
+        }));
+
+        initLogin();
+        startLoginEffects();
+    </script>
+    <script>
+        // ==================== APLICATIVO ====================
+        if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+            navigator.serviceWorker.register('sw.js').catch(() => {});
+        }
+        let installPrompt = null;
+        const installBtn = document.getElementById('installBtn');
+        window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt = e; installBtn.hidden = false; });
+        window.addEventListener('appinstalled', () => { installBtn.hidden = true; });
+        installBtn.addEventListener('click', async () => {
+            if (!installPrompt) return;
+            installPrompt.prompt();
+            await installPrompt.userChoice;
+            installPrompt = null;
+            installBtn.hidden = true;
+        });
+        if (/iphone|ipad|ipod/i.test(navigator.userAgent) && !navigator.standalone) document.getElementById('iosHint').hidden = false;
+    </script>
+</body>
+</html>
