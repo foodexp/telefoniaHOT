@@ -1947,10 +1947,11 @@ window.SUPABASE_CONFIG = {
                         <div class="pr-logo">${PRINT_LOGO}</div>
                         <div><div class="pr-hosp">${HOSPITAL_NOME}</div><div class="pr-dept">Setor de Tecnologia da Informação • Infraestrutura de Telefonia</div></div>
                     </div>
+                    <div class="pr-foot"><span>${HOSPITAL_NOME} • Gestão de Telefonia PABX</span><span>Documento gerado eletronicamente em ${now}</span></div>`;
                     <div class="pr-doc"><div class="pr-doc-t">${docTitle}</div><div class="pr-doc-r">${docRef}</div><div class="pr-doc-d">Emitido em ${now}</div></div>
                 </div>
                 ${body}
-                <div class="pr-foot"><span>${HOSPITAL_NOME} • Gestão de Telefonia PABX</span><span>Documento gerado eletronicamente em ${now}</span></div>`;
+               
             window.print();
         }
 
